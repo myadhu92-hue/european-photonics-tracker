@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Photonics Investment Tracker</title>
+<meta name="description" content="Every photonics funding round, public award and programme announced in Europe since 2022, with acquisitions and policy milestones. Each row links to its source. Updated weekly.">
+<meta property="og:title" content="European Photonics Investment Tracker">
+<meta property="og:description" content="Every photonics funding round, public award and programme announced in Europe since 2022, with acquisitions and policy milestones. Each row links to its source. Updated weekly.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+:root { color-scheme: light dark;
+  --color-fg:#1f1e1d; --color-fg-muted:#68665f; --color-bg:#fbfaf7; --color-panel:#ffffff; --color-border-line:#e4e1d9;
+  --color-ok:#2f7d4f; --color-warn:#a86b00; --color-bad:#b3261e;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", sans-serif; --font-anthropic-serif: Georgia, serif;
+  --cds-font-size-caption:12.5px; --cds-font-size-body:15px; --cds-font-size-heading:18px; --cds-font-size-title:30px; --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:12px; --cds-gap-lg:16px; --cds-gap-xl:28px;
+  --cds-pad-xs:4px; --cds-pad-sm:6px; --cds-pad-md:10px; --cds-pad-lg:16px; --cds-pad-xl:24px; --cds-radius:8px;
+  --cds-chart-grid:#ecebe7; --cds-chart-axis:#c9c6be; --cds-text-secondary:#68665f;
+  --cds-surface-popover:#ffffff; --cds-border:#dddad2; --cds-shadow-popover:0 6px 20px rgba(0,0,0,.12); }
+@media (prefers-color-scheme: dark) { :root {
+  --color-fg:#f1f0ec; --color-fg-muted:#a9a7a0; --color-bg:#181817; --color-panel:#232321; --color-border-line:#393835;
+  --cds-chart-grid:#2f2e2c; --cds-chart-axis:#55534f; --cds-text-secondary:#a9a7a0; --cds-surface-popover:#262624; --cds-border:#444240; } }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
+#dash-root { max-width: 1180px; margin: 0 auto; padding: clamp(12px, 3vw, 32px); box-sizing: border-box; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-panel);
+  border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); height: 2.1rem; padding: 0 28px 0 10px;
+  appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%), linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton::after { content: ""; position: absolute; inset: 2px 0; border-radius: 4px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.pi-site-foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--color-border-line); font-size: 12.5px; color: var(--color-fg-muted); line-height: 1.6; }
+.pi-site-foot p { margin: 0 0 4px; }
+.pi-site-foot a { color: var(--color-fg); }
+</style>
+<link rel="stylesheet" href="style.css">
+<script src="d3.min.js"></script>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="dash-root">
+
+<div class="pi">
+
+  <header class="pi-head pi-hero" id="overview">
+    <div class="pi-hero-top">
+      <h1 class="pi-title">European Photonics Investment Tracker</h1>
+      <div class="pi-ccy" id="currency">
+        <div class="pi-hero-acts">
+        <button type="button" class="pi-hero-ask" id="hero-ask" aria-keyshortcuts="/">Ask a question <kbd>/</kbd></button>
+        <div class="pi-ccy-row" role="group" aria-labelledby="ccy-label">
+          <span class="pi-ccy-label" id="ccy-label">Show amounts in</span>
+          <button type="button" class="pi-ccy-btn is-on" data-ccy="EUR" aria-pressed="true">€ Euros</button>
+          <button type="button" class="pi-ccy-btn" data-ccy="GBP" aria-pressed="false">£ Pounds</button>
+          <button type="button" class="pi-ccy-btn" data-ccy="USD" aria-pressed="false">$ Dollars</button>
+        </div>
+        </div>
+        <p class="pi-ccy-note" id="ccy-note" hidden>Converted from euros at 1 EUR = <span data-draw="ccy-rate" data-source="ccy" data-field="per_eur" data-row="0">—</span> <span data-draw="ccy-code" data-source="ccy" data-field="code" data-row="0">—</span> (<span data-draw="ccy-date" data-source="ccy" data-field="rate_date" data-row="0">—</span>), except deals announced in <span data-draw="ccy-name" data-source="ccy" data-field="name" data-row="0">—</span>, which are shown as announced.</p>
+      </div>
+    </div>
+    <p class="pi-lede" data-read lang="en-GB">This tracker records <b data-draw="hl-events" data-source="overview" data-field="events" data-row="0">—</b> photonics funding events across Europe, announced between <span data-draw="hl-from" data-source="overview" data-field="first_date" data-row="0">—</span> and <span data-draw="hl-to" data-source="overview" data-field="last_date" data-row="0">—</span>: <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="hl-private" data-source="overview" data-field="private_bn" data-row="0">—</b>bn in private rounds, <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="hl-public" data-source="overview" data-field="public_bn" data-row="0">—</b>bn in public funding, and <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="hl-pledged-mixed" data-source="overview" data-field="pledged_mixed_bn" data-row="0">—</b>bn in partner pledges and mixed public–private rounds.</p>
+    <figure class="pi-spec" id="spectrum-fig">
+      <div class="pi-chart pi-spectrum" id="spectrum" data-draw="spectrum" data-source="spectrum"></div>
+      <figcaption class="pi-spec-key">
+        <span><i class="pi-sw" data-swatch-dark="0"></i>Private rounds</span>
+        <span><i class="pi-sw" data-swatch-dark="1"></i>Public funding</span>
+        <span><i class="pi-sw" data-swatch-dark="2"></i>Pledges &amp; mixed rounds</span>
+        <span class="pi-spec-how">Each line is one funding event, placed by date. Taller lines are larger amounts; dotted stubs have no published amount.</span>
+      </figcaption>
+    </figure>
+    <div class="pi-caveat" id="caveat">
+      <p class="pi-asof">Data as of <time data-draw="asof" data-source="release" data-field="as_of" data-row="0">—</time></p>
+      <p><b>A curated record, not a census.</b> It lists announced deals: small rounds and undisclosed grants are under-counted, and 2022–23 is covered less thoroughly than later years, so compare years with care. Amounts announced in other currencies are converted at one mid-November 2026 rate, not the rate on the deal date.</p>
+      <p><b>How it was made.</b> Compiled from public announcements with the help of an AI research assistant, then cross-checked against a second list compiled separately by the project owner. Every row links to the announcement or news report it came from; the method is under About this data at the foot of the page.</p>
+      <p class="pi-disclaimer">An independent personal project, not affiliated with or endorsed by any organisation.</p>
+      <p class="pi-owner" id="owner" data-draw="owner" data-source="release" hidden></p>
+    </div>
+  </header>
+
+  <section class="pi-section" id="findings" aria-labelledby="findings-h">
+    <h2 id="findings-h">What stands out</h2>
+    <div class="pi-findings">
+      <article class="pi-finding" id="finding-private">
+        <p class="pi-finding-k"><span class="pi-sw" data-swatch="0"></span> Where private money goes</p>
+        <p class="pi-finding-v"><span data-draw="f1-share" data-source="overview" data-field="private_top2_share_pct" data-row="0">—</span>%</p>
+        <p class="pi-finding-t">of private capital went to two segments, <b data-draw="f1-seg1" data-source="overview" data-field="private_seg_1" data-row="0">—</b> and <b data-draw="f1-seg2" data-source="overview" data-field="private_seg_2" data-row="0">—</b>: <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="f1-eur" data-source="overview" data-field="private_top2_bn" data-row="0">—</span>bn across <span data-draw="f1-deals" data-source="overview" data-field="private_top2_deals" data-row="0">—</span> deals.</p>
+        <p class="pi-finding-n" data-draw="f1-note" data-source="overview"></p>
+        <button type="button" class="pi-go" data-go="segments" data-capital="Private">See private funding by segment</button>
+      </article>
+      <article class="pi-finding" id="finding-public">
+        <p class="pi-finding-k"><span class="pi-sw" data-swatch="1"></span> Where public money goes</p>
+        <p class="pi-finding-v"><span data-draw="f2-share" data-source="overview" data-field="public_cat_share_pct" data-row="0">—</span>%</p>
+        <p class="pi-finding-t">of public funding went to <b data-draw="f2-cat" data-source="overview" data-field="public_cat" data-row="0">—</b>: <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="f2-eur" data-source="overview" data-field="public_cat_bn" data-row="0">—</span>bn across <span data-draw="f2-awards" data-source="overview" data-field="public_cat_awards" data-row="0">—</span> awards.</p>
+        <p class="pi-finding-n" data-draw="f2-note" data-source="overview"></p>
+        <button type="button" class="pi-go" data-go="categories" data-capital="Public">See public funding by category</button>
+      </article>
+      <article class="pi-finding" id="finding-concentration">
+        <p class="pi-finding-k">How concentrated it is</p>
+        <p class="pi-finding-v"><span data-draw="f3-share" data-source="overview" data-field="top5_share_pct" data-row="0">—</span>%</p>
+        <p class="pi-finding-t">of all disclosed funding sits in the five largest events. Largest: <b data-draw="f3-largest" data-source="overview" data-field="largest_entity" data-row="0">—</b> (<span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="f3-largest-eur" data-source="overview" data-field="largest_m" data-row="0">—</span>M). The typical equity round is far smaller: the median is <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="f3-median" data-source="overview" data-field="median_round_m" data-row="0">—</span>M.</p>
+        <p class="pi-finding-n" data-draw="f3-note" data-source="overview"></p>
+        <button type="button" class="pi-go" data-go="events" data-sort="amount_m">See the largest events</button>
+      </article>
+    </div>
+    <p class="pi-note">Worked out from every tracked event; these figures ignore the filters below.</p>
+  </section>
+
+  <section class="pi-section pi-ask" id="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">Ask the tracker</h2>
+    <form class="pi-ask-form" id="ask-form" role="search">
+      <input type="text" class="pi-input pi-ask-input" id="ask-q" aria-label="Your question about the data" placeholder="How much was invested between 2022 and 2025?" autocomplete="off" maxlength="200">
+      <button type="submit" class="pi-ask-btn">Ask</button>
+    </form>
+    <div class="pi-ask-try">
+      <span class="pi-note">Try</span>
+      <button type="button" class="pi-chip pi-ask-ex">How much was invested between 2022 and 2025?</button>
+      <button type="button" class="pi-chip pi-ask-ex">Quantum funding in the UK</button>
+      <button type="button" class="pi-chip pi-ask-ex">Which countries raised the most in 2025?</button>
+      <button type="button" class="pi-chip pi-ask-ex">Most active investors</button>
+      <button type="button" class="pi-chip pi-ask-ex">Acquisitions in 2026</button>
+    </div>
+    <div class="pi-ask-out" id="ask-out" aria-live="polite" hidden>
+      <p class="pi-ask-read" id="ask-read" hidden>Read as: <span data-draw="ans-understood" data-source="answer" data-field="understood" data-row="0">—</span></p>
+      <p class="pi-ask-a" id="ask-funding" hidden><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="ans-total" data-source="answer" data-field="total" data-row="0">—</b><span data-draw="ans-unit" data-source="answer" data-field="unit" data-row="0">—</span> across <b data-draw="ans-events" data-source="answer" data-field="events" data-row="0">—</b> <span data-draw="ans-events-label" data-source="answer" data-field="events_label" data-row="0">—</span>, <span data-draw="ans-sized" data-source="answer" data-field="sized" data-row="0">—</span> of them with a published amount.</p>
+      <p class="pi-ask-b" id="ask-split" hidden><span class="pi-ask-part" id="ask-sp-private">Private rounds <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="ans-private" data-source="answer" data-field="private_t" data-row="0">—</span><span data-draw="ans-unit" data-source="answer" data-field="unit" data-row="0">—</span></span><span class="pi-ask-part" id="ask-sp-public">Public funding <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="ans-public" data-source="answer" data-field="public_t" data-row="0">—</span><span data-draw="ans-unit" data-source="answer" data-field="unit" data-row="0">—</span></span><span class="pi-ask-part" id="ask-sp-mixed">Pledges and mixed rounds <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="ans-mixed" data-source="answer" data-field="mixed_t" data-row="0">—</span><span data-draw="ans-unit" data-source="answer" data-field="unit" data-row="0">—</span></span></p>
+      <p class="pi-ask-a" id="ask-ma" hidden><b data-draw="ans-events" data-source="answer" data-field="events" data-row="0">—</b> <span data-draw="ans-events-label" data-source="answer" data-field="events_label" data-row="0">—</span>, <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="ans-total" data-source="answer" data-field="total" data-row="0">—</b><span data-draw="ans-unit" data-source="answer" data-field="unit" data-row="0">—</span> across the <span data-draw="ans-sized" data-source="answer" data-field="sized" data-row="0">—</span> with a published price.</p>
+      <p class="pi-ask-b" id="ask-top" hidden>Largest: <b data-draw="ans-top" data-source="answer" data-field="top_entity" data-row="0">—</b>, <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="ans-top-amt" data-source="answer" data-field="top_amount" data-row="0">—</span>M on <span data-draw="ans-top-date" data-source="answer" data-field="top_date" data-row="0">—</span>.</p>
+      <div class="pi-ask-rank" id="ask-rank" hidden>
+        <p class="pi-ask-read"><span data-draw="ans-ranked" data-source="answer" data-field="ranked_by" data-row="0">—</span></p>
+        <div class="pi-table-wrap">
+          <table class="pi-table" data-source="answer_rank" data-row-key="key">
+            <thead><tr><th data-field="rank" class="pi-num">#</th><th data-field="key"><span data-draw="ans-by" data-source="answer" data-field="by_label" data-row="0">—</span></th><th data-field="total_m" class="pi-num"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span>M</th><th data-field="events" class="pi-num">Events</th></tr></thead>
+            <tbody data-draw="ask-rank-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="pi-ask-a" id="ask-none" hidden>No events in the tracker match that question.</p>
+      <p class="pi-note" id="ask-note" hidden><span data-draw="ans-note" data-source="answer" data-field="note" data-row="0">—</span></p>
+      <p class="pi-ask-a" id="ask-unknown" hidden>The tracker couldn’t read that as a question about its data. Try a year or period, a country, a segment, a kind of capital, a round stage, a company or an investor.</p>
+      <p class="pi-ask-a" id="ask-outside" hidden>The tracker covers photonics funding in Europe only, from 2022.</p>
+      <div class="pi-ask-actions">
+        <button type="button" class="pi-go" id="ask-show" hidden>Show this on the page</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pi-section pi-explore" id="explore" aria-labelledby="explore-h">
+    <h2 id="explore-h">Explore the data</h2>
+    <p class="pi-note">Filter by year, capital, segment, country or category, or search for a company or investor. Every view follows the filters: click a bar or cell to filter, or a row for its details.</p>
+    <button type="button" class="pi-btn pi-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters<span class="pi-fcount" data-draw="filter-count"></span></button>
+  </section>
+
+  <div class="pi-filters" id="filters" role="group" aria-label="Filters">
+    <label class="pi-search-label">Search
+      <input type="search" class="pi-input" id="f-q" aria-label="Search companies, investors and descriptions" placeholder="Company, investor or keyword" autocomplete="off">
+    </label>
+    <label>Year
+      <select class="dash-select" data-draw="f-year" aria-label="Year" data-source="deals"></select>
+    </label>
+    <label>Capital
+      <select class="dash-select" id="f-capital" aria-label="Capital">
+        <option value="all">All capital</option>
+        <option value="Private">Private</option>
+        <option value="Public">Public</option>
+        <option value="Mixed">Pledges &amp; mixed rounds</option>
+      </select>
+    </label>
+    <label>Segment
+      <select class="dash-select" data-draw="f-segment" aria-label="Segment" data-source="deals"></select>
+    </label>
+    <label>Country
+      <select class="dash-select" data-draw="f-country" aria-label="Country" data-source="deals"></select>
+    </label>
+    <label>Category
+      <select class="dash-select" data-draw="f-category" aria-label="Category" data-source="deals"></select>
+    </label>
+    <button type="button" class="pi-btn" id="f-reset">Reset filters</button>
+  </div>
+
+  <div class="pi-active" id="active-filters" data-draw="active-filters"></div>
+
+  <section class="pi-kpis" id="kpis" aria-label="Figures for the events in view">
+    <div class="pi-card" id="kpi-private">
+      <p class="pi-card-label"><span class="pi-sw" data-swatch="0"></span> Private rounds</p>
+      <p class="pi-card-value"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-private" data-source="kpis" data-field="private_bn" data-row="0">—</span>bn</p>
+      <p class="pi-card-sub"><span data-draw="k-private-events" data-source="kpis" data-field="private_events" data-row="0">—</span> deals from venture, corporate and private-equity investors · median equity round with private investors <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-median" data-source="kpis" data-field="median_round_m" data-row="0">—</span>M</p>
+    </div>
+    <div class="pi-card" id="kpi-public">
+      <p class="pi-card-label"><span class="pi-sw" data-swatch="1"></span> Public funding</p>
+      <p class="pi-card-value"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-public" data-source="kpis" data-field="public_bn" data-row="0">—</span>bn</p>
+      <p class="pi-card-sub"><span data-draw="k-public-events" data-source="kpis" data-field="public_events" data-row="0">—</span> grants, state-aid awards, programmes, and public equity or loans</p>
+    </div>
+    <div class="pi-card" id="kpi-pledged">
+      <p class="pi-card-label"><span class="pi-sw" data-swatch="2"></span> Pledges &amp; mixed rounds</p>
+      <p class="pi-card-value"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-pledged-mixed" data-source="kpis" data-field="pledged_mixed_bn" data-row="0">—</span>bn</p>
+      <p class="pi-card-sub"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-pledged" data-source="kpis" data-field="pledged_bn" data-row="0">—</span>bn pledged by partners to public programmes · <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="k-mixed-rounds" data-source="kpis" data-field="mixed_rounds_bn" data-row="0">—</span>bn in rounds co-funded by public and private investors</p>
+    </div>
+  </section>
+
+  <div class="pi-tabbar" id="explore-bar">
+    <div class="pi-tabs" role="tablist" aria-label="Views of the data">
+      <button type="button" class="pi-tab is-on" role="tab" id="tab-over-time" aria-controls="over-time" aria-selected="true">Over time</button>
+      <button type="button" class="pi-tab" role="tab" id="tab-where" aria-controls="where" aria-selected="false" tabindex="-1">Where</button>
+      <button type="button" class="pi-tab" role="tab" id="tab-what-it-funds" aria-controls="what-it-funds" aria-selected="false" tabindex="-1">What it funds</button>
+      <button type="button" class="pi-tab" role="tab" id="tab-all-deals" aria-controls="all-deals" aria-selected="false" tabindex="-1">All deals</button>
+      <button type="button" class="pi-tab" role="tab" id="tab-acquisitions" aria-controls="acquisitions" aria-selected="false" tabindex="-1">Acquisitions &amp; policy</button>
+    </div>
+    <p class="pi-tabsum" id="kpi-total">In view: <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><b data-draw="k-total" data-source="kpis" data-field="total_bn" data-row="0" data-fetchpriority="high">—</b>bn across <b data-draw="k-deals" data-source="kpis" data-field="deals" data-row="0">—</b> events, <span data-draw="k-disclosed" data-source="kpis" data-field="disclosed" data-row="0">—</span> with an amount</p>
+  </div>
+
+  <section class="pi-view" id="over-time" role="tabpanel" aria-labelledby="tab-over-time">
+    <div class="pi-viewhead">
+      <h2 id="time-h">Funding over time (<span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span> millions)</h2>
+      <div class="pi-seg" role="group" aria-label="Show funding by">
+        <button type="button" class="pi-seg-btn is-on" data-grain="years" aria-pressed="true">By year</button>
+        <button type="button" class="pi-seg-btn" data-grain="timeline" aria-pressed="false">By quarter</button>
+      </div>
+    </div>
+    <div class="pi-legend" aria-hidden="true">
+        <span><i class="pi-sw" data-swatch="0"></i>Private</span>
+        <span><i class="pi-sw" data-swatch="1"></i>Public</span>
+        <span><i class="pi-sw" data-swatch="2"></i>Pledges &amp; mixed rounds</span>
+      </div>
+    <div class="pi-grain" id="years">
+      <div class="pi-chart pi-tall" id="chart-year" data-draw="chart-year" data-source="by_year"></div>
+      <p class="pi-note">Click a year to filter every view; this chart keeps every year in sight. Years marked “lower coverage” were tracked less thoroughly, and the latest runs only to the data date.</p>
+    </div>
+    <div class="pi-grain" id="timeline" hidden>
+      <div class="pi-chart pi-tall" id="chart-quarter" data-draw="chart-quarter" data-source="by_quarter"></div>
+      <p class="pi-note">Multi-year programmes, such as the Dutch PhotonDelta award, land in the quarter they were announced; the biggest are named above their bars. Hover a bar for its number of events.</p>
+    </div>
+  </section>
+
+  <section class="pi-view" id="where" role="tabpanel" aria-labelledby="tab-where" hidden>
+    <section class="pi-section" id="countries">
+      <h2>By country</h2>
+      <div class="pi-legend" aria-hidden="true">
+        <span><i class="pi-sw" data-swatch="0"></i>Private</span>
+        <span><i class="pi-sw" data-swatch="1"></i>Public</span>
+        <span><i class="pi-sw" data-swatch="2"></i>Pledges &amp; mixed rounds</span>
+        <span class="pi-legend-units">Labels: amount, then number of events</span>
+      </div>
+      <div class="pi-chart" id="chart-country" data-draw="chart-country" data-source="by_country_top by_country"></div>
+      <button type="button" class="pi-go pi-more-btn" id="country-all" aria-expanded="false" aria-controls="chart-country" hidden><span data-when="top">Show all countries</span><span data-when="all" hidden>Show the top 10 only</span></button>
+      <p class="pi-note">Click a country to filter every view. “EU (multi-country)” holds EU-level programmes.</p>
+    </section>
+  </section>
+
+  <section class="pi-view" id="what-it-funds" role="tabpanel" aria-labelledby="tab-what-it-funds" hidden>
+    <div class="pi-legend" aria-hidden="true">
+        <span><i class="pi-sw" data-swatch="0"></i>Private</span>
+        <span><i class="pi-sw" data-swatch="1"></i>Public</span>
+        <span><i class="pi-sw" data-swatch="2"></i>Pledges &amp; mixed rounds</span>
+        <span class="pi-legend-units">Labels: amount, then number of events</span>
+      </div>
+    <div class="pi-grid2">
+      <section class="pi-section" id="segments">
+        <h2>By technology segment</h2>
+        <div class="pi-chart" id="chart-segment" data-draw="chart-segment" data-source="by_segment"></div>
+        <p class="pi-note">Click a segment to filter. Each event sits in the segment of what it funds.</p>
+      </section>
+      <section class="pi-section" id="categories">
+        <h2>By funding category</h2>
+        <div class="pi-chart" id="chart-category" data-draw="chart-category" data-source="by_category"></div>
+        <p class="pi-note">Click a category to filter.</p>
+      </section>
+    </div>
+    <div class="pi-grid2">
+      <section class="pi-section" id="stages">
+        <h2>Equity rounds by stage</h2>
+        <div class="pi-chart" id="chart-stage" data-draw="chart-stage" data-source="by_stage"></div>
+        <p class="pi-note">Rounds with private or mixed capital. “Unspecified” means no stage was announced. Click a stage to filter.</p>
+      </section>
+      <section class="pi-section" id="heatmap">
+        <h2>Segment by year (<span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span> millions)</h2>
+        <div class="pi-chart" id="heat-seg-year" data-draw="heat-seg-year" data-source="seg_year"></div>
+        <p class="pi-note">Deeper colour means more funding. Click a cell to filter by that segment and year; the grid itself ignores those two filters so it stays complete.</p>
+      </section>
+    </div>
+  <details class="pi-more" id="investors">
+    <summary><span class="pi-more-t">Most frequent backers</span><span class="pi-more-s">Which investors appear in the most rounds</span></summary>
+    <div class="pi-more-body">
+      <div class="pi-chart" id="chart-investor" data-draw="chart-investor" data-source="by_investor"></div>
+      <p class="pi-note">Investors named in two or more equity rounds or public equity deals in view, by number of rounds. The euro figure is the full size of those rounds, not each investor's share. Click a name to see only the rounds it joined; you can also filter by investor from any round's details.</p>
+    </div>
+  </details>
+
+  </section>
+
+  <section class="pi-view" id="all-deals" role="tabpanel" aria-labelledby="tab-all-deals" hidden>
+    <section class="pi-section" id="events">
+      <div class="pi-viewhead">
+        <h2>All funding events in view</h2>
+        <button type="button" class="pi-go pi-more-btn" id="cols-toggle" aria-pressed="false" aria-controls="events-table"><span data-when="few">Show all columns</span><span data-when="all" hidden>Show fewer columns</span></button>
+      </div>
+      <p class="pi-note">Click a row for its details, source and the company’s other rounds, or a column heading to sort. Events funded in public and private parts have a row per part. Amounts marked † are listed for reference and counted elsewhere.</p>
+    <div class="pi-table-wrap pi-scroll">
+      <table class="pi-table pi-compact" id="events-table" data-source="events" data-row-key="id">
+        <thead><tr>
+          <th data-field="date" data-sort="date" tabindex="0" class="pi-desc">Date</th>
+          <th data-field="entity" data-sort="entity" tabindex="0">Company / programme</th>
+          <th data-field="country" data-sort="country" tabindex="0">Country</th>
+          <th data-field="segment" data-sort="segment" tabindex="0">Segment</th>
+          <th data-field="capital" data-sort="capital" tabindex="0">Capital</th>
+          <th data-field="stage" data-sort="stage" tabindex="0">Type</th>
+          <th data-field="amount_m" data-sort="amount_m" tabindex="0" class="pi-num"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span>M</th>
+          <th data-field="amount_original">As reported</th>
+          <th data-field="investors">Investors / funders</th>
+          <th data-field="source_name">Source</th>
+        </tr></thead>
+        <tbody data-draw="events-tbody"></tbody>
+      </table>
+    </div>
+    </section>
+  </section>
+
+  <section class="pi-view" id="acquisitions" role="tabpanel" aria-labelledby="tab-acquisitions" hidden>
+  <section class="pi-section" id="ma">
+    <h2>Acquisitions of European photonics companies</h2>
+    <p class="pi-note"><span data-draw="ma-count" data-source="ma_summary" data-field="deals" data-row="0">—</span> deals in view, <span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span><span data-draw="ma-value" data-source="ma_summary" data-field="disclosed_bn" data-row="0">—</span>bn where a price was published. M&amp;A moves ownership rather than adding capital, so it is kept out of the totals above. It follows the year, segment, country and category filters and the search box. Click a row for details.</p>
+    <div class="pi-table-wrap">
+      <table class="pi-table" data-source="ma_f" data-row-key="id">
+        <thead><tr>
+          <th data-field="date">Date</th>
+          <th data-field="entity">Target → acquirer</th>
+          <th data-field="country">Target country</th>
+          <th data-field="segment">Segment</th>
+          <th data-field="amount_m" class="pi-num"><span class="pi-cur" data-draw="cur" data-source="ccy" data-field="symbol" data-row="0"></span>M</th>
+          <th data-field="amount_original">As reported</th>
+          <th data-field="source_name">Source</th>
+        </tr></thead>
+        <tbody data-draw="ma-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pi-section" id="funds">
+    <h2>Photonics venture-fund closes</h2>
+    <p class="pi-note">Money raised by funds is invested later through company rounds that already appear above, so fund closes are kept out of the totals.</p>
+    <div class="pi-table-wrap">
+      <table class="pi-table" data-source="funds" data-row-key="id">
+        <thead><tr>
+          <th data-field="date">Date</th>
+          <th data-field="entity">Fund</th>
+          <th data-field="amount_original">Size of close</th>
+          <th data-field="note">Note</th>
+          <th data-field="source_name">Source</th>
+        </tr></thead>
+        <tbody data-draw="funds-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pi-section" id="policy">
+    <h2>Policy and programme milestones</h2>
+    <p class="pi-note">Decisions that shape where public money for photonics goes next. Follows the year filter.</p>
+    <ol class="pi-timeline" data-draw="milestones" data-source="milestones"></ol>
+  </section>
+
+  </section>
+
+  <details class="pi-about" id="about">
+    <summary>About this data: scope, sources and method</summary>
+    <ul>
+      <li><b>Scope.</b> Funding events announced from January 2022 for photonics companies and programmes headquartered in Europe (EU, UK, Switzerland and other EEA/European countries), plus acquisitions of European photonics companies.</li>
+      <li><b>What counts as a photonics company.</b> A company is included when its main product or service generates, guides, shapes, detects or computes with light: the light-based technology is what it sells, not one part among many. That covers photonic chips and the foundries, design software, packaging and equipment that make them; optical interconnects for datacentres and AI; optical and photonic computing; quantum technologies built on photons (single-photon sources and detectors, photonic quantum computers, quantum networking); lasers and laser systems; optical sensing and imaging (LiDAR, fibre-optic sensing, image sensors, spectroscopy); AR, display and holographic optics; and free-space laser communications. Each funding event is placed in one segment by what it pays for, meaning the market the funded product serves. Foundries &amp; manufacturing is for products that make photonics for others (foundries and pilot lines, design software, packaging, production equipment); a company's own production line stays with its product, and lasers sold into several markets sit under lasers. Programmes and public awards count when they are dedicated to photonics or fund a named photonics company or facility; awards to larger manufacturers count where the funded project is optical (ams OSRAM's Chips Act grant, for example, is for a fab making optical sensors and filters). Not counted: businesses that use lasers or optics as a tool rather than a product (such as laser-fusion energy), semiconductor and electronics investment with no photonics component, software or services about the photonics market, and venture funds themselves (their closes are listed separately).</li>
+      <li><b>Private</b> means venture, corporate and private-equity rounds, even where a state-backed fund joins a mostly private syndicate. <b>Public</b> means grants, state aid, public programmes, and equity or loans from public bodies (EIC Fund, EIB, SETT, PhotonDelta). <b>Pledges &amp; mixed</b> covers partners' pledges to public programmes (about €630M of the PhotonDelta award, from industry and regional partners) and rounds led or substantially funded by public investors alongside private ones where the split is not published. Tables label the first "Pledges" and the second "Mixed round"; the capital filter groups them. Where a split is published (the PhotonDelta award and several company rounds, such as Black Semiconductor, Cailabs and Attypics) the parts are separate rows, and the event counts once.</li>
+      <li><b>Amounts</b> are as announced. Where the source also gave a euro figure, that is used; otherwise amounts are converted at one reference rate from mid-November 2026 (1 EUR = 1.10 USD = 0.84 GBP = 0.927 CHF), not the rate on the deal date. Rows without a published amount count as events but add nothing to totals. The switch at the top shows every figure in pounds or dollars instead: deals announced in that currency appear as announced, and everything else is converted from euros at the same reference rates.</li>
+      <li><b>Avoiding double counts.</b> The €1.1B PhotonDelta National Growth Fund award (April 2022) is counted once, split into its €470M public part and about €630M of partner funding; later money paid out of it (the 2026 Phase 2 tranche, PhotonDelta loans to New Origin and Perceptra) is listed but not added again. The €153M Eindhoven InP pilot line and PhotonDelta's €53.8M contribution are part of PIXEurope's €380M and are not added again. Venture-fund closes are shown separately. Multi-year public packages are booked on the announcement date.</li>
+      <li><b>Category</b> groups events by what the money is for: company finance, company grants, research projects, or infrastructure and pilot lines, whether or not the amount was published. <b>Investors</b> are those named in each announcement; the backers chart counts equity rounds and public equity or loans only.</li>
+      <li><b>Also left out.</b> Laser-fusion energy companies (e.g. Focused Energy, Marvel Fusion), companies headquartered outside Europe even when they have European teams or investors (e.g. Volantis, Ayar Labs, Photonic Inc.), and deals reported only by data aggregators without a primary announcement. University research grants appear only where they were announced individually; most are not captured.</li>
+      <li><b>Sources.</b> Company and government press releases, company websites and trade press (optics.org, Optica OPN, PIC Magazine, tech.eu, Bits&amp;Chips, Semiconductor Today and others); every row links to the announcement or news report it came from. Dates marked "≈" are known only to the month.</li>
+      <li><b>How it was compiled.</b> Rows were gathered from those public announcements with the help of an AI research assistant and cross-checked against a second list compiled separately by the project owner; where the two disagreed, the figure was checked against the original announcement. Top-of-page figures and the three findings are worked out from every tracked event and ignore the filters; everything from Explore the data down follows them.</li>
+      <li><b>Coverage.</b> This is a curated tracker, not a complete census: small seed rounds and undisclosed grants are under-counted, and 2022–2023 is covered less densely than 2024–2026. Download every row: <a href="data/photonics_europe_deals.csv">CSV</a> or <a href="data/photonics_europe_deals.json">JSON</a>.</li>
+    </ul>
+  </details>
+
+<footer class="pi-site-foot">
+  <p>Data as of <span data-draw="asof-foot">—</span>. Updated weekly from public announcements; every row links to its source.</p>
+  <p>Download the data: <a href="data/photonics_europe_deals.csv">all rows (CSV)</a> · <a href="data/photonics_europe_deals.json">all rows (JSON)</a> · <a href="data/photonics_policy_milestones.json">policy milestones (JSON)</a></p>
+</footer>
+</div>
+<div class="pi-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="pi-drawer" id="drawer" hidden role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+  <button type="button" class="pi-btn pi-drawer-close" id="drawer-close" aria-label="Close details">Close ✕</button>
+  <div class="pi-drawer-body" data-draw="drawer"></div>
+</aside>
+
+</div>
+<script src="app.js"></script>
+<script src="charts.js"></script>
+<script>dash._start();</script>
+</body>
+</html>

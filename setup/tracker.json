@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "title": "European Photonics Investment Tracker",
+  "lang": "en-GB"
+ },
+ "params": {
+  "ask": "",
+  "capital": "all",
+  "category": "all",
+  "ccy": "EUR",
+  "country": "all",
+  "investor": "all",
+  "q": "",
+  "segment": "all",
+  "stage": "all",
+  "year": "all",
+  "yfrom": "all",
+  "yto": "all"
+ },
+ "datasets": {
+  "deals": {
+   "title": "European photonics funding & M&A",
+   "description": "One row per funding round, public award, programme, venture-fund close or acquisition since January 2022, compiled from company, government and trade-press announcements; each row links to its source. amount_eur_m is the amount in euros, amount_native_m the amount in the currency it was announced in; counted marks whether a row adds to totals (a few are already counted inside a larger programme); backers lists the investors named in equity rounds.",
+   "file": "data/photonics_europe_deals.json"
+  },
+  "milestones": {
+   "title": "Photonics policy milestones",
+   "description": "EU and national policy and programme decisions affecting public photonics funding since 2022, compiled by Claude from official and trade-press sources.",
+   "file": "data/photonics_policy_milestones.json"
+  },
+  "release": {
+   "title": "Data release date",
+   "description": "The date up to which announcements have been checked for this release (each refresh updates it), the years covered less thoroughly, the reference exchange rates used to show amounts in pounds or dollars, and optional owner and contact lines shown at the top of the page when filled in.",
+   "file": "data/photonics_release.json"
+  }
+ },
+ "page_files": [
+  "page/index.html",
+  "page/app.js",
+  "page/charts.js",
+  "page/style.css"
+ ],
+ "fonts": {
+  "page/fonts/InstrumentSans-Regular.woff": "weight 400",
+  "page/fonts/InstrumentSans-Bold.woff": "weight 700"
+ }
+}

@@ -1,0 +1,23 @@
+{"checked_to": "2026-11-19",
+ "add": [
+  {"date": "2026-11-17", "entity": "Qluster", "country": "France", "city": "Paris", "flow": "Funding", "capital": "Private",
+   "deal_type": "Equity round", "stage": "Pre-seed", "segment": "Quantum photonics", "amount": 4.7, "currency": "EUR",
+   "amount_text": "€4.7M", "investors": "Quantonation (lead), Quantum Launchpad, Bpifrance",
+   "summary": "Continuous-variable photonic quantum computers; spun out of Laboratoire Kastler Brossel.",
+   "source_name": "The Quantum Insider", "source_url": "https://thequantuminsider.com/2026/11/17/qluster-raises-e4-7-million-to-develop-a-new-generation-of-quantum-computers/"},
+  {"date": "2026-11-10", "entity": "LiCuSpace", "country": "Germany", "city": "Magdeburg", "flow": "Funding", "capital": "Mixed",
+   "deal_type": "Equity round", "stage": "Unspecified", "segment": "Sensing & imaging", "amount": 3, "currency": "EUR",
+   "amount_text": "€3M", "investors": "IBG funds of Saxony-Anhalt, managed by bmp Ventures (lead, €2M), other investors, NORIS Group (existing)",
+   "summary": "LiDAR instruments and AI software for atmospheric measurement in wind energy and shipping.",
+   "note": "The state of Saxony-Anhalt's IBG funds put in €2M of the €3M; the other investors are not named.",
+   "source_name": "StartupValley", "source_url": "https://startupvalley.news/de/licuspace-finanzierung-magdeburg/"},
+  {"date": "2026-03-24", "entity": "Sentinel Photonics", "country": "United Kingdom", "city": "Farnborough", "flow": "Funding", "capital": "Private",
+   "deal_type": "Equity round", "stage": "Unspecified", "segment": "Sensing & imaging", "amount": null, "currency": null,
+   "amount_text": "Undisclosed", "investors": "FNX Ventures (FN Browning)",
+   "summary": "Minority stake for FN Browning's venture fund in the maker of laser-detection and laser-protection systems.",
+   "note": "Galvion invested separately in May 2026.",
+   "source_name": "Calibre Defence", "source_url": "https://www.calibredefence.co.uk/?p=6226"}
+ ],
+ "fix": [
+  {"id": "d132", "set": {"date": "2026-05-06", "date_approx": false}, "why": "Sentinel Photonics' own news post is dated 6 May 2026 (the row had an approximate mid-May date)."}
+ ]}

@@ -1,0 +1,122 @@
+[
+{
+"id": "m01",
+"date": "2022-04-14",
+"date_approx": false,
+"year": 2022,
+"title": "PhotonDelta wins €1.1B",
+"scope": "Netherlands",
+"detail": "The Dutch National Growth Fund conditionally awards €470M to a six-year integrated-photonics programme run by PhotonDelta; partners add about €630M.",
+"source_url": "https://www.tue.nl/en/news-and-events/news-overview/14-04-2022-photondelta-lands-eur11-billion-to-usher-in-a-new-generation-of-semiconductor-technology"
+},
+{
+"id": "m02",
+"date": "2023-09-21",
+"date_approx": false,
+"year": 2023,
+"title": "EU Chips Act enters into force",
+"scope": "EU",
+"detail": "Opens the way for state aid to first-of-a-kind fabs (later used for ams OSRAM and Ephos) and for Chips JU pilot lines.",
+"source_url": "https://digital-strategy.ec.europa.eu/en/news/digital-sovereignty-european-chips-act-enters-force"
+},
+{
+"id": "m03",
+"date": "2024-11-12",
+"date_approx": false,
+"year": 2024,
+"title": "PIXEurope selected",
+"scope": "EU",
+"detail": "The Chips Joint Undertaking picks PIXEurope, a €380M photonic chip pilot line coordinated by ICFO.",
+"source_url": "https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2024/11/1850493/380-million-euros-from-eu-for-photonic-chip-factory-large-part-lands-in-twente-and-eindhoven"
+},
+{
+"id": "m04",
+"date": "2025-11-19",
+"date_approx": false,
+"year": 2025,
+"title": "EIC STEP Scale Up backs photonics",
+"scope": "EU",
+"detail": "SMART Photonics, Quandela and QphoX among eight companies chosen for €10–30M EU equity tickets.",
+"source_url": "https://eic.ec.europa.eu/news/new-scale-investments-under-eic-step-scale-scheme-2025-11-19_en"
+},
+{
+"id": "m05",
+"date": "2025-12-15",
+"date_approx": false,
+"year": 2025,
+"title": "Photonics21 asks for €2B in FP10",
+"scope": "EU",
+"detail": "Industry platform calls for a stand-alone €2B photonics programme in the 2028–2034 EU budget.",
+"source_url": "https://www.optica-opn.org/home/industry/2025/december/photonics21_leads_call_for_%E2%82%AC2_billion_photonics_program_in_eu_s_research_framework/"
+},
+{
+"id": "m06",
+"date": "2026-01-24",
+"date_approx": false,
+"year": 2026,
+"title": "Photonic chip CEOs warn the EU",
+"scope": "EU",
+"detail": "Steering committee of eight European PIC companies plus PhotonDelta urges priority in the Chips Act revision.",
+"source_url": "https://ioplus.nl/nl/posts/waarschuwing-vanuit-de-fotonica-europas-voorsprong-op-het-spel"
+},
+{
+"id": "m07",
+"date": "2026-03-09",
+"date_approx": false,
+"year": 2026,
+"title": "6-inch InP pilot line construction starts",
+"scope": "Netherlands",
+"detail": "TNO and High Tech Campus Eindhoven begin building the €153M PIXEurope InP pilot line.",
+"source_url": "https://www.tno.nl/en/newsroom/2026/03/industrial-photonic-chip-factory/"
+},
+{
+"id": "m08",
+"date": "2026-06-03",
+"date_approx": false,
+"year": 2026,
+"title": "Chips Act 2.0 proposed",
+"scope": "EU",
+"detail": "Commission proposal adds integrated photonics to the Chips Act's scope.",
+"source_url": "https://aeneas-office.org/2026/06/03/european-commission-unveils-proposed-chips-act-2-0/"
+},
+{
+"id": "m09",
+"date": "2026-06-09",
+"date_approx": false,
+"year": 2026,
+"title": "New EU photonics roadmap",
+"scope": "EU",
+"detail": "Photonics21 hands its 2026 Strategic Research and Innovation Agenda to the Commission.",
+"source_url": "https://photonicsuk.org/new-european-photonics-roadmap"
+},
+{
+"id": "m10",
+"date": "2026-06-24",
+"date_approx": false,
+"year": 2026,
+"title": "TNO–ASML partnership",
+"scope": "Netherlands",
+"detail": "ASML brings DUV and i-line lithography to TNO's InP pilot line for volume photonic chip manufacturing.",
+"source_url": "https://www.tno.nl/en/newsroom/2026/06/european-photonic-chip-manufacturing/"
+},
+{
+"id": "m11",
+"date": "2026-07-17",
+"date_approx": false,
+"year": 2026,
+"title": "Call for a dedicated photonics partnership",
+"scope": "EU",
+"detail": "Photonics21 welcomes Chips Act 2.0 and asks for ring-fenced photonics funding outside it.",
+"source_url": "https://photonics21.org/2026/photonics21-welcomes-chips-act-2.0-inclusion-of-photonics-%E2%80%93-and-calls-for-a-dedicated-european-pho"
+},
+{
+"id": "m12",
+"date": "2026-11-17",
+"date_approx": false,
+"year": 2026,
+"title": "€25M Horizon Europe photonics call opens",
+"scope": "EU",
+"detail": "Photonics Partnership call on ultra-low-power integrated photonic devices; deadline 18 Mar 2027.",
+"source_url": "https://www.photonics21.org/ppp-services/european-calls.php"
+}
+]
