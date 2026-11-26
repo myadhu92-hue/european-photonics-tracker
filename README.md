@@ -39,5 +39,6 @@ The full method is under "About this data" at the foot of the page.
 | `skill/` | The weekly update routine |
 | `setup/` | How the tracker is rebuilt on a Claude account |
 | `runs/` | One folder per weekly update: what was found and what changed |
+| `coverage/` | `watchlist.csv` (companies re-checked in rotation each week) and `decisions.md` (standing scope rulings, pending decisions, items left out) |
 
 An independent personal project, not affiliated with or endorsed by any organisation.

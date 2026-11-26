@@ -66,3 +66,8 @@ Data date: 2026-11-23 → 2026-11-23
 
 - d203 iLoF: first row for Portugal; it shows everywhere, but the Ask box will not recognise that country by name
 - d207 PICadvanced: first row for Portugal; it shows everywhere, but the Ask box will not recognise that country by name
+
+## Publishing
+
+- GitHub copy: published 26 Nov 2026 (approved by the owner).
+- Tracker: the new data file was uploaded (asset e03f571b7815c6ee301bb545d87ce317), but the tracker refused the dataset update because it is shared publicly. The tracker still shows the 23 Nov data. **The repository is the newer copy:** finish by pointing `datasets/deals` at that asset once the tracker's sharing allows it; do not resync the repository from the tracker.

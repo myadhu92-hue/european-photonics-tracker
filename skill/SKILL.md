@@ -7,7 +7,8 @@ description: Weekly update of the European Photonics Investment Tracker. Finds n
 
 **Settings** (filled in once, at setup):
 - Tracker: `{{TRACKER_URL}}` (artifact slug `{{TRACKER_SLUG}}`)
-- Repository: `myadhu92-hue/european-photonics-tracker`, branch `main`. It holds the data (`data/`), the page (`page/`), the tools (`tools/`), the embeddable copy (`docs/`) and a log of runs (`runs/`).
+- Repository: `myadhu92-hue/european-photonics-tracker`, branch `main`. It holds the data (`data/`), the page (`page/`), the tools (`tools/`), the embeddable copy (`docs/`) a log of runs (`runs/`) and the coverage files (`coverage/watchlist.csv`, companies re-checked in rotation, and `coverage/decisions.md`, standing scope rulings plus items already left out or pending).
+- Public copy: `https://myadhu92-hue.github.io/european-photonics-tracker/`, built from `docs/`.
 - Approval: **the owner approves every change before anything is published.**
 
 ## Ground rules
@@ -21,11 +22,13 @@ description: Weekly update of the European Photonics Investment Tracker. Finds n
 ## 1. Get the current data
 
 1. Attach and clone the repository with push access (the session's `add_repo` tool, with access "push"). Work from its root.
-2. Read `data/photonics_release.json`. `as_of` is the date announcements were last checked to. This run covers the day after `as_of` up to today. Older finds are welcome as "earlier finds", labelled as such in the report.
+2. Read `data/photonics_release.json`. `as_of` is the date announcements were last checked to. This run covers the day after `as_of` up to today. Search from 14 days before `as_of`, because trade press and agencies often report a week or two late; the duplicate check catches anything already in. Older finds are welcome as "earlier finds", labelled as such in the report.
 3. **Check that the tracker and the repository hold the same data.**
    - Read `datasets/deals` from the tracker's store (`db_get`). Its `source.url` is `/_blob/<id>`.
    - Get that asset's `sha256` (`list_assets`) and compare it with the `sha256sum` of `data/photonics_europe_deals.json`.
    - If they differ, stop. Tell the owner the two copies have drifted apart and ask which one is right. The tracker is right unless they say otherwise. Then resync before doing anything else.
+   - Exception: if the latest folder in `runs/` records an approved update that the tracker refused (its REPORT.md says so) and the repository's file matches that run, the repository is right. Say so and offer to finish the tracker update. Never copy the tracker's older file over the repository's.
+4. Read `coverage/decisions.md`, so you apply the standing scope rulings and don't research items already left out or pending again.
 
 ## 2. Search for new announcements
 
@@ -42,13 +45,31 @@ Search the web for the run's window. Put the month and year in each query, and s
 - `photonics venture fund close <Month YYYY>`
 - Non-English: `Photonik Finanzierungsrunde`, `Laser Startup Millionen`, `photonique lève millions`, `fotonica investering`, `fotónica ronda financiación`, `fotonica round`
 - Policy: `Photonics21 <Month YYYY>`, `PhotonDelta <Month YYYY>`, `European Commission photonics <Month YYYY>`, `Chips Act photonics <Month YYYY>`
+- UK public money (none was in the tracker until November 2026): `Innovate UK photonics`, `Innovate UK laser`, `Innovate UK optical`, `SBRI photonics`, `UKRI Contract for Innovation`, `Biomedical Catalyst optical`, `UK quantum missions photonics`, `NSSIF photonics`, `British Business Bank photonics`, `Scottish Enterprise laser investment`, `Scottish National Investment Bank photonics`, each with `<Month YYYY>`
+- EU and national agencies: `EIC Accelerator <Month YYYY>`. When the EIC publishes the results of a cut-off in the window, open its list of selected companies and search it for photonics, photonic, laser, optical, optics, light, quantum, LiDAR, spectroscopy and imaging. Also `Bpifrance photonique`, `CDTI fotónica`, `ANI fotónica`, `Business Finland photonics`, `Enterprise Ireland photonics`, `SPRIND photonics`, `aws Photonik`, `Innovation Agency Lithuania laser`
+- Sensing, imaging and medical optics: `photonic biosensor raises`, `optical diagnostics startup funding`, `OCT startup funding`, `Raman spectroscopy startup raises`, `hyperspectral camera raises`, `photodetector startup raises`, `SPAD sensor raises`, `fibre optic sensing startup raises`, each with `<Month YYYY>`
+- Rounds with no amount: `photonics "strategic investment" <Month YYYY>`, `laser "secures investment" <Month YYYY>`, `photonics "undisclosed" <Month YYYY>`
+- Distress and asset sales: `laser company administration <Month YYYY>`, `photonics insolvency <Month YYYY>`, `acquired out of administration laser <Month YYYY>`
+- More languages: `fotónica investimento` (Portuguese), `fotonika inwestycja` (Polish), `fotonik investering` (Danish, Swedish), `lazerių investicija` (Lithuanian), `fotonica finanziamento` (Italian), `Photonik Förderung` (German grants), `photonique subvention` (French grants)
 
 **Sites to scan for the window:**
 - Photonics trade press: optics.org, PIC Magazine (picmagazine.net), Optica OPN industry news, Photonics.com, Semiconductor Today, Electro Optics, Laser Focus World
 - Startup and tech press: tech.eu, Sifted, EU-Startups, Silicon Canals, The Quantum Insider, Bits&Chips, IO+, Startbase, Maddyness, Tech.eu's funding round-ups
-- Programmes and agencies: PhotonDelta news, the European Commission's state-aid press releases, EIC news
+- Programmes and agencies: PhotonDelta news, the European Commission's state-aid press releases, EIC news and its cut-off results lists, CORDIS (to confirm an EIC award's amount and dates), UKRI and Innovate UK news, gov.uk, British Business Bank, Scottish Enterprise, regional funds (Oost NL, BOM, InnovationQuarter, Invest-NL, Innovatiefonds Noord-Holland), national agencies (ANI, CDTI, Bpifrance)
+- More press: eeNews Europe, Compound Semiconductor, Physics World, The Engineer, Photonics Online (company releases), optics.org's press-release section (separate from its news), DIGIT, UKTN, BusinessCloud, Insider.co.uk, Startup Magazine
+- Investors' news pages: PhotonVentures, Innovation Industries, DeepTechXL, imec.xpand, Quantonation, Join Capital, Octopus Ventures, Foresight, Par Equity, Amadeus, Speedinvest, Hamamatsu Ventures
 
-Photonics newsletters (for example "Pozo's Photonics Intelligence Briefing") are good leads, but never the source of a row.
+Photonics newsletters (for example "Pozo's Photonics Intelligence Briefing") and data aggregators (Dealroom, Crunchbase, CB Insights, PitchBook, Tracxn) are good leads, but never the source of a row.
+
+## 2b. Sweep the watchlist
+
+Weekly searches only see what was announced recently and indexed well. To catch what slipped through, every run also checks 12 companies from `coverage/watchlist.csv`: first those never checked, then the oldest `last_checked`.
+
+- For each, search `"<company>" raises`, `"<company>" funding`, `"<company>" grant`, `"<company>" acquired`, and any former name in its `note`. Compare what you find with the company's rows from 2022 onwards.
+- Anything missing is an "earlier find": check it like any other row (step 4) and label it as such in the report.
+- Set `last_checked` to today for each company swept. Add any new European photonics company you meet in this run's research, with an empty `last_checked`.
+- Once a quarter (the first run of January, April, July and October), also cross-check one published map of European photonics companies (Dealroom's photonic start-ups landscape, the Photonics21 start-up database or PhotonDelta's ecosystem list). Add names missing from the watchlist, and sweep the ones with no rows first.
+- When the owner shares an article, list or market map, cross-check its companies the same way straight away.
 
 ## 3. Decide what belongs
 
@@ -77,7 +98,11 @@ Programmes and public awards count when they are dedicated to photonics, or fund
 - Company capex or new facilities with no announced outside funding.
 - Deals reported only by data aggregators (Dealroom, Crunchbase, Fundz and similar) with no announcement from the company, an investor, a government or the trade press.
 
-**Duplicates:** before adding a row, check the current data for the same company. A round re-reported weeks later, a "first close" followed by a "final close", or an extension are the usual traps. If it's the same money, correct the existing row (an amount or date fix) instead of adding one.
+**Duplicates:** before adding a row, check the current data for the same company. A round re-reported weeks later, a "first close" followed by a "final close", or an extension are the usual traps. If it's the same money, correct the existing row (an amount or date fix) instead of adding one. Companies get renamed (Photon IP is now Photon Bridge; Delta Diagnostics is now Delta Life Science), so search both names and note the old one. Match whole names, since one can sit inside another (Wave Photonics and Swave Photonics).
+
+**Standing rulings** (the full list is in `coverage/decisions.md`; add new ones there when the owner makes them):
+- Medical and life-science companies are in when light-based measurement is the core of what they build (photonic biosensors, OCT, Raman, hyperspectral imaging, fibre-optic sensing). Companies that only use bought-in optical instruments are out.
+- Telecom and access-network transceivers go under `AI & datacom interconnects`.
 
 ## 4. Check every item against its source
 
@@ -90,6 +115,15 @@ For each candidate, open the best source (`WebFetch`) and confirm:
 - what the money is for
 
 Use the best source available, in this order: company or government press release, investor announcement, trade press. Keep the source you used for the row. If sources disagree, use the primary one and say so in the report. Leave out anything you couldn't confirm, and list it under "couldn't confirm".
+
+Patterns seen before:
+- **A consortium "buys into" a company:** check whether it is new money or a purchase of existing shares. If sources differ, record it as the primary source describes it and put the other reading in `note`.
+- **EIC Accelerator awards** combine a grant and equity: record the total announced, stage `Grant & EU equity`, and put CORDIS's grant figure in `note`. If no announcement can be found, CORDIS's project start date may stand in, with a note saying so.
+- **Innovate UK and SBRI contracts** go in as `Grant / state aid` · `Grant`, noting where the source calls it a contract.
+- **Administrators, advisers and law firms** announcing a sale are acceptable sources for an acquisition.
+- **Currency:** use the currency the primary source uses, even when a headline converts it.
+- **Undisclosed amounts:** write `Undisclosed` in `amount_text`, which the draft script looks for, and add what the source does say (for example "several million pounds").
+- **An undated primary source:** take the date from the earliest dated report of it and say so in `note`.
 
 ## 5. Fill in each row
 
@@ -160,6 +194,8 @@ Send the owner one message containing:
 - "considered and left out", each with its reason
 - "couldn't confirm", if anything
 - the effect on the totals, and the new data date
+- the watchlist sweep: the companies checked and what they turned up
+- anything added to `coverage/decisions.md`
 
 Then ask a single question: publish all of it, change something, or hold.
 
@@ -172,12 +208,14 @@ Then ask a single question: publish all of it, change something, or hold.
 1. **Repository first:**
    - Copy the three files from `runs/<date>/draft/` into `data/`.
    - Rebuild the embeddable copy with `python3 tools/build_site.py`.
-   - Commit `data/`, `docs/` and `runs/<date>/` (changes.json and REPORT.md, but not the draft copies) with the message `Weekly update: announcements to <date>`.
+   - Copy `runs/<date>/draft/REPORT.md` to `runs/<date>/REPORT.md`.
+   - Commit `data/`, `docs/`, `coverage/` and `runs/<date>/` (changes.json and REPORT.md, but not the draft copies) with the message `Weekly update: announcements to <date>`.
    - Push. If the push fails, stop and report: the tracker hasn't been touched, so nothing is out of step.
 2. **Then the tracker:**
    - Upload each data file that changed to the tracker with `upload_asset`, using its path in `data/`.
    - For each changed dataset (`datasets/deals`, `datasets/milestones`, `datasets/release`), read it with `db_get` for its version.
    - Then `db_write` an `update` of `source.url` (the new `/_blob/<id>`) and `updated`: `{"at": "<now, ISO>", "by": "Claude (weekly update approved by the owner; announcements to <date>)"}`.
+   - If the write is refused because the tracker is shared publicly, stop there: the GitHub copy and its public page are already updated. Add a line to `runs/<date>/REPORT.md` saying the tracker write was refused, commit it, and tell the owner the tracker can be updated once its sharing is set to their organisation or to private.
 3. **Check:**
    - Get your user id with `db_whoami`, then read `data/users/<id>/check` and `runs`.
    - `passed` is good, and so is `not_shown` or no check at all (nobody has the page open).
