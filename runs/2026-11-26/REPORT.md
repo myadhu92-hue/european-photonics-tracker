@@ -70,4 +70,5 @@ Data date: 2026-11-23 → 2026-11-23
 ## Publishing
 
 - GitHub copy: published 26 Nov 2026 (approved by the owner).
-- Tracker: the new data file was uploaded (asset e03f571b7815c6ee301bb545d87ce317), but the tracker refused the dataset update because it is shared publicly. The tracker still shows the 23 Nov data. **The repository is the newer copy:** finish by pointing `datasets/deals` at that asset once the tracker's sharing allows it; do not resync the repository from the tracker.
+- Tracker: the first attempt was refused because the tracker was shared publicly. The owner made it private (26 Nov 2026, 12:31) and the update was completed: `datasets/deals` now points to asset e03f571b7815c6ee301bb545d87ce317, whose sha256 (1b8da421…) matches `data/photonics_europe_deals.json`. No page check or errors reported (page not open).
+- From now on the tracker stays private; the public link is the GitHub copy.
