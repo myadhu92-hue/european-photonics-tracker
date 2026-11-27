@@ -1,0 +1,590 @@
+{
+ "checked_to": "2026-11-23",
+ "add": [],
+ "fix": [
+  {
+   "id": "d010",
+   "set": {
+    "source_url": "https://www.semiconductor-today.com/news_items/2022/nov/scantinel-241122.shtml",
+    "source_name": "Semiconductor Today"
+   },
+   "why": "Old PhotonDelta link is dead; same facts at Semiconductor Today (24 Nov 2022)."
+  },
+  {
+   "id": "d012",
+   "set": {
+    "date": "2022-12-07",
+    "event": "Phlux Technology|2022-12-07",
+    "date_approx": false
+   },
+   "why": "University of Sheffield release is dated 7 Dec 2022."
+  },
+  {
+   "id": "d028",
+   "set": {
+    "city": "Oudkarspel",
+    "investors": "PhotonDelta (lead), private investors",
+    "capital": "Mixed",
+    "source_url": "https://optics.org/news/15/2/22",
+    "source_name": "optics.org"
+   },
+   "why": "PhotonDelta release: dateline Oudkarspel; round led by PhotonDelta with private investors."
+  },
+  {
+   "id": "d029",
+   "set": {
+    "investors": "Santec OIS Corporation, NLC Health Impact Fund, existing shareholders; Innovation Credit loan from the Netherlands Enterprise Agency (RVO)",
+    "capital": "Mixed",
+    "source_url": "https://www.eu-startups.com/2024/02/eindhoven-based-scinvivo-secures-e4-7-million-to-radically-improve-bladder-cancer-diagnostics/",
+    "source_name": "EU-Startups"
+   },
+   "why": "EU-Startups article names the investors, including an RVO Innovation Credit loan."
+  },
+  {
+   "id": "d030",
+   "set": {
+    "date": "2024-03-21",
+    "event": "EFFECT Photonics|2024-03-21",
+    "date_approx": false
+   },
+   "why": "optics.org: announced 21 Mar 2024."
+  },
+  {
+   "id": "d031",
+   "set": {
+    "amount": 10,
+    "currency": "GBP",
+    "amount_text": "£10M",
+    "investors": "UCL Technology Fund, Clean Growth Fund, XTX Ventures, Dorilton Ventures (co-leads); Innovate UK Investor Partnership",
+    "source_url": "https://tech.eu/2024/03/28/oriole-raises-10m-seed-to-reduce-ai-s-energy-consumption/",
+    "source_name": "Tech.eu"
+   },
+   "why": "Announced as £10M (about €11.6M); co-leads named in coverage."
+  },
+  {
+   "id": "d035",
+   "set": {
+    "source_url": "https://photonics.com/Articles/Hamamatsu_Completes_Acquisition_of_NKT_Photonics/a70021",
+    "source_name": "Photonics.com"
+   },
+   "why": "Previous link gave no price; photonics.com reports ~€247M at close."
+  },
+  {
+   "id": "d045",
+   "set": {
+    "date": "2024-11-05",
+    "event": "Karlsruhe Institute of Technology|2024-11-05",
+    "date_approx": false
+   },
+   "why": "KIT release dated 5 Nov 2024."
+  },
+  {
+   "id": "d046",
+   "set": {
+    "date": "2024-11-18",
+    "city": "Bristol",
+    "stage": "Unspecified",
+    "event": "Light Trace Photonics|2024-11-18",
+    "date_approx": false
+   },
+   "why": "QantX release dated 18 Nov 2024; Bristol; no stage given."
+  },
+  {
+   "id": "d054",
+   "set": {
+    "date": "2025-02-27",
+    "event": "Norlase|2025-02-27",
+    "date_approx": false
+   },
+   "why": "Norlase release dated 27 Feb 2025."
+  },
+  {
+   "id": "d055",
+   "set": {
+    "date": "2025-02-05",
+    "source_url": "https://www.optica.org/about/newsroom/corporate_member_news/2025/pixel_photonics_receives_eu1_million_sprind_funding_for_multi-mode_single_photon_detection",
+    "source_name": "Optica",
+    "event": "Pixel Photonics|2025-02-05",
+    "date_approx": false
+   },
+   "why": "Announced 5 Feb 2025; PDF link blocks readers."
+  },
+  {
+   "id": "d056",
+   "set": {
+    "date": "2025-02-18",
+    "amount": 10,
+    "currency": "EUR",
+    "amount_text": "Over €10M (Series C)",
+    "investors": "Samsung Venture Investment Corporation, SETT (co-leads); Bullnet Capital, EIC Fund, Intel Capital, MONDRAGON Corporation, TEL Venture Capital",
+    "event": "Wooptix|2025-02-18",
+    "date_approx": false
+   },
+   "why": "Intel Capital release (18 Feb 2025): over €10M, no $ figure; names the leads."
+  },
+  {
+   "id": "d058",
+   "set": {
+    "date": "2025-03-13",
+    "source_url": "https://foresight.group/news-insights/news/2025/zero-point-motion-secures-4-million-to-revolutionise-motion-sensing/",
+    "source_name": "Foresight Group",
+    "event": "Zero Point Motion|2025-03-13",
+    "date_approx": false
+   },
+   "why": "Announced 13 Mar 2025; company page is undated."
+  },
+  {
+   "id": "d062",
+   "set": {
+    "amount_text": "$3.4M",
+    "investors": "J2L Holding (new), STOAF SciTech, Almi Invest, Butterfly Ventures, LiU Invest, Sustainable Energy Angels, fam Bo Eklöf"
+   },
+   "why": "Source gives $3.4M only and names the investors."
+  },
+  {
+   "id": "d064",
+   "set": {
+    "date": "2025-04-29",
+    "investors": "SPRIM Global Investments, Afrimobility, an undisclosed strategic investor",
+    "note": "First close of a €15M Series A.",
+    "event": "Azalea Vision|2025-04-29",
+    "date_approx": false
+   },
+   "why": "Azalea Vision release dated 29 Apr 2025; names investors."
+  },
+  {
+   "id": "d065",
+   "set": {
+    "investors": "PensionDanmark (lead), EIFO, Novo Holdings, 2xN, LIFTT"
+   },
+   "why": "optics.org names PensionDanmark as lead; EIC not named."
+  },
+  {
+   "id": "d066",
+   "set": {
+    "date": "2025-03-18",
+    "event": "mirSense|2025-03-18",
+    "date_approx": false
+   },
+   "why": "Safran release dated 18 Mar 2025."
+  },
+  {
+   "id": "d069",
+   "set": {
+    "date": "2025-05-06",
+    "source_url": "https://tech.eu/2025/05/06/lightsonic-raises-3-3m-seed-to-scale-fiber-optic-sensing-for-infrastructure/",
+    "source_name": "Tech.eu",
+    "event": "Lightsonic|2025-05-06",
+    "date_approx": false
+   },
+   "why": "Announced 6 May 2025; company link is dead."
+  },
+  {
+   "id": "d070",
+   "set": {
+    "date": "2025-05-15",
+    "investors": "FORWARD.one, SET Ventures (co-leads), Join Capital, Value Creation Capital",
+    "source_url": "https://tech.eu/2025/05/15/optics11-raises-17m-to-enhance-power-infrastructure-resilience-in-europe/",
+    "source_name": "Tech.eu",
+    "event": "Optics11|2025-05-15",
+    "date_approx": false
+   },
+   "why": "Previous link pointed to the Nov 2026 €50M article."
+  },
+  {
+   "id": "d072",
+   "set": {
+    "date": "2025-06-11",
+    "source_url": "https://optics.org/news/16/6/16",
+    "source_name": "optics.org",
+    "event": "VLC Photonics|2025-06-11",
+    "date_approx": false
+   },
+   "why": "optics.org dated 11 Jun 2025; company page errors."
+  },
+  {
+   "id": "d075",
+   "set": {
+    "date": "2025-06-25",
+    "source_url": "https://www.businesswire.com/news/home/20250625314929/en",
+    "source_name": "Business Wire",
+    "event": "EFFECT Photonics|2025-06-25",
+    "date_approx": false
+   },
+   "why": "Business Wire release dated 25 Jun 2025; old link dead."
+  },
+  {
+   "id": "d076",
+   "set": {
+    "investors": "Join Capital (lead), Deep Ocean Capital, Levante Capital; RoboIT, CDP Venture Capital, 360 Capital, Brembo Ventures (existing)"
+   },
+   "why": "Tech.eu names the lead and other investors."
+  },
+  {
+   "id": "d078",
+   "set": {
+    "investors": "ZEISS (lead), Swisscom Ventures, Verve Ventures, DAA Capital Partners"
+   },
+   "why": "CREAL release: round led by ZEISS."
+  },
+  {
+   "id": "d081",
+   "set": {
+    "source_url": "https://www.photonicsonline.com/doc/ephos-secures-chips-grant-build-glass-photonic-chips-manufacturing-facility-italy-0001",
+    "source_name": "Photonics Online"
+   },
+   "why": "Ephos link dead; same facts at Photonics Online."
+  },
+  {
+   "id": "d082",
+   "set": {
+    "date": "2025-08-20",
+    "amount": 6.5,
+    "currency": "EUR",
+    "amount_text": "PLN 28M (over €6.5M)",
+    "investors": "Vinci S.A. (lead, PLN 19M), Radix Ventures, JR Holding, Altamira, Vigo Ventures, Bitspiration Booster, angels",
+    "source_url": "https://vestbee.com/blog/articles/fluence-technology-raises-pln-28-m",
+    "source_name": "Vestbee",
+    "event": "Fluence Technology|2025-08-20",
+    "date_approx": false
+   },
+   "why": "Announced as PLN 28M (over €6.5M); the $7.7M was a press conversion."
+  },
+  {
+   "id": "d083",
+   "set": {
+    "date": "2025-08-19",
+    "city": "Dalgety Bay",
+    "investors": "Maven Income and Growth VCTs, IFS Maven Equity Finance",
+    "event": "PowerPhotonic|2025-08-19",
+    "date_approx": false
+   },
+   "why": "Maven release dated 19 Aug 2025; Dalgety Bay; investor names."
+  },
+  {
+   "id": "d087",
+   "set": {
+    "date": "2025-09-09",
+    "city": "Epalinges",
+    "event": "ORYL Photonics|2025-09-09",
+    "date_approx": false
+   },
+   "why": "ORYL release dated 9 Sep 2025; Epalinges."
+  },
+  {
+   "id": "d088",
+   "set": {
+    "date": "2025-11-10",
+    "amount_text": "$2.2M (total consideration, per MicroVision 10-Q)",
+    "event": "Scantinel Photonics (LiDAR assets) → MicroVision|2025-11-10",
+    "date_approx": false
+   },
+   "why": "Agreement announced 10 Nov 2025; $2.2M is the total consideration in MicroVision's 10-Q (closed 1 Jan 2026)."
+  },
+  {
+   "id": "d090",
+   "set": {
+    "date": "2025-10-16",
+    "city": "Enschede",
+    "event": "Aluvia Photonics|2025-10-16",
+    "date_approx": false
+   },
+   "why": "Aluvia release dated 16 Oct 2025; Enschede."
+  },
+  {
+   "id": "d091",
+   "set": {
+    "date": "2025-08-27",
+    "city": "Palaiseau",
+    "note": "Agreement announced 27 Aug 2025; completed October 2025.",
+    "source_url": "https://www.exosens.com/news/exosens-expands-technology-portfolio",
+    "source_name": "Exosens",
+    "event": "Phasics → Exosens|2025-08-27",
+    "date_approx": false
+   },
+   "why": "Exosens announced the agreement on 27 Aug 2025 (Palaiseau); completed Oct 2025."
+  },
+  {
+   "id": "d092",
+   "set": {
+    "date": "2025-10-16",
+    "event": "University of Twente|2025-10-16",
+    "date_approx": false
+   },
+   "why": "University of Twente release dated 16 Oct 2025."
+  },
+  {
+   "id": "d093",
+   "set": {
+    "date": "2025-10-30",
+    "amount": 6,
+    "currency": "EUR",
+    "amount_text": "≈€6M (Series A total rose from €62M to €68M / $80M)",
+    "note": "Duquesne's amount was not published; derived from Q.ANT's Series A totals (€62M first close, €68M / $80M after this close).",
+    "source_url": "https://tech.eu/2025/10/30/qant-secures-additional-investment-from-duquesne-family-office-bringing-total-funding-to-80m/",
+    "source_name": "Tech.eu",
+    "event": "Q.ANT|2025-10-30",
+    "date_approx": false
+   },
+   "why": "Duquesne's amount was not published. Q.ANT: Series A total $80M / €68M after a €62M first close, so about €6M. The $18M figure subtracted €62M from $80M."
+  },
+  {
+   "id": "d094",
+   "set": {
+    "date": "2025-11-10",
+    "amount": 2.5,
+    "currency": "CHF",
+    "amount_eur": 2.7,
+    "amount_text": "CHF 2.5M (€2.7M)",
+    "event": "CCRAFT|2025-11-10",
+    "date_approx": false,
+    "counted": true,
+    "note": "CCRAFT's July 2026 figure of more than $3.5M in public funding includes this grant, so that later figure is left out of totals instead."
+   },
+   "why": "Announced as CHF 2.5M (EUR 2.7M), 10 Nov 2025. Count this dated grant rather than the later cumulative figure (d141)."
+  },
+  {
+   "id": "d095",
+   "set": {
+    "date": "2025-11-06",
+    "amount": 1.556,
+    "currency": "GBP",
+    "amount_text": "£1.556M (pre-Series A; + £630k Innovate UK grant)",
+    "event": "Cambridge Photon Technology|2025-11-06",
+    "date_approx": false
+   },
+   "why": "Company release dated 6 Nov 2025: £1,556,000 equity plus a £630k Innovate UK grant."
+  },
+  {
+   "id": "d100",
+   "set": {
+    "investors": "MIG Capital (lead), Maverick Silicon, PhotonVentures, Verve Ventures; Elaia, Earlybird, OVNI (existing)"
+   },
+   "why": "PIC Magazine names the lead and investors."
+  },
+  {
+   "id": "d101",
+   "set": {
+    "investors": "North Ventures, Scale Capital, Jacob Jakobsen Gruppen, LIFTT EuroInvest (EIB/LIFTT vehicle)",
+    "source_url": "https://thequantuminsider.com/2025/12/01/sparrow-quantum-raises-e27-5-million-strengthening-denmarks-role-in-the-global-quantum-race/",
+    "source_name": "The Quantum Insider"
+   },
+   "why": "Release names the new investors."
+  },
+  {
+   "id": "d106",
+   "set": {
+    "investors": "LIFTT Italian Venture Capital, LIFTT EuroInvest (co-leads), Constructor Capital, aws Gründungsfonds, Gateway Ventures, PhotonVentures, xista science ventures, Moveon Technologies, Hermann Hauser Investment"
+   },
+   "why": "optics.org: LIFTT funds co-led."
+  },
+  {
+   "id": "d109",
+   "set": {
+    "date_approx": false
+   },
+   "why": "EIB release dated 15 Jan 2026."
+  },
+  {
+   "id": "d111",
+   "set": {
+    "date": "2026-01-12",
+    "source_url": "https://quantumdelta.nl/news/q-bird-secures-eur2-5m-grant-and-eur5m-equity-from-eic-accelerator-to-scale-europe-s-quantum-secure-networks",
+    "source_name": "Quantum Delta NL",
+    "event": "Q*Bird|2026-01-12",
+    "date_approx": false
+   },
+   "why": "Q*Bird link now redirects; release dated 12 Jan 2026."
+  },
+  {
+   "id": "d113",
+   "set": {
+    "amount": 23,
+    "currency": "GBP",
+    "amount_text": "£23M (Series A extension)"
+   },
+   "why": "Optalysys release gives £23M only; the €26.4M was not in the source."
+  },
+  {
+   "id": "d114",
+   "set": {
+    "date": "2026-01-15",
+    "event": "AlphaLum|2026-01-15",
+    "date_approx": false
+   },
+   "why": "First reported mid-January 2026 (GGBA repost was 10 Feb)."
+  },
+  {
+   "id": "d116",
+   "set": {
+    "date": "2026-02-18",
+    "note": "EIC Accelerator blended finance: €2.5M grant plus an equity investment of undisclosed size.",
+    "event": "MicroAlign|2026-02-18",
+    "date_approx": false
+   },
+   "why": "MicroAlign release dated 18 Feb 2026."
+  },
+  {
+   "id": "d117",
+   "set": {
+    "date": "2026-02-05",
+    "investors": "Kvanted (lead), Tesi, EIC Fund; EIC Accelerator (grant); Nordea (loan)",
+    "note": "€6M equity + €2.4M EIC Accelerator grant + €1.6M Nordea loan.",
+    "event": "Vexlum|2026-02-05",
+    "date_approx": false
+   },
+   "why": "Vexlum release dated 5 Feb 2026; breakdown stated."
+  },
+  {
+   "id": "d121",
+   "set": {
+    "amount_text": "Over £10M"
+   },
+   "why": "Company: 'over £10 million'."
+  },
+  {
+   "id": "d126",
+   "set": {
+    "source_url": "https://www.optica-opn.org/home/industry/2026/april/us_firms_expand_european_footprint_with_european_acquisitions/",
+    "source_name": "Optics & Photonics News"
+   },
+   "why": "DCD link dead."
+  },
+  {
+   "id": "d131",
+   "set": {
+    "date": "2026-04-30",
+    "source_url": "https://capital-riesgo.es/en/articles/bullnet-capital-leads-an-investment-round-in-impetux-optics/",
+    "source_name": "Capital-Riesgo.es",
+    "event": "Impetux Optics|2026-04-30",
+    "date_approx": false
+   },
+   "why": "El Referente dated 30 Apr 2026; old link shows no article."
+  },
+  {
+   "id": "d136",
+   "set": {
+    "date": "2026-06-17",
+    "event": "Xen Quantum|2026-06-17",
+    "date_approx": false
+   },
+   "why": "Article dated 17 Jun 2026."
+  },
+  {
+   "id": "d139",
+   "set": {
+    "investors": "Stream Capital, TGFS (Saxony Technology Start-up Fund), MBG Saxony",
+    "capital": "Mixed"
+   },
+   "why": "Startbase names the investors; TGFS and MBG are Saxon public funds."
+  },
+  {
+   "id": "d141",
+   "set": {
+    "counted": false,
+    "note": "CCRAFT's 'more than $3.5M (CHF 3M) in public funding and cantonal support' is cumulative and includes the CHF 2.5M Innosuisse grant listed in November 2025, so it is not added again."
+   },
+   "why": "Cumulative public funding that includes the CHF 2.5M Innosuisse grant already listed (Nov 2025)."
+  },
+  {
+   "id": "d145",
+   "set": {
+    "date": "2026-07-03",
+    "event": "Pilot Photonics|2026-07-03",
+    "date_approx": false
+   },
+   "why": "Enterprise Ireland release dated 3 Jul 2026."
+  },
+  {
+   "id": "d149",
+   "set": {
+    "amount": 0.3,
+    "currency": "EUR",
+    "amount_text": "€0.3M (EU-SCALE project)",
+    "source_url": "https://thequantuminsider.com/2026/08/26/sparrow-quantum-eurohpc-quantum-grand-challenge-funding/",
+    "source_name": "The Quantum Insider"
+   },
+   "why": "TQI: EU-SCALE receives €300,000 once the grant agreement is signed."
+  },
+  {
+   "id": "d162",
+   "set": {
+    "date": "2026-07-16",
+    "amount": 400.5,
+    "currency": "GBP",
+    "amount_text": "£400.5M enterprise value (equity £345.6M)",
+    "note": "Recommended offer announced 16 Jul 2026; completed October 2026.",
+    "event": "Gooch & Housego → Arlington Capital Partners|2026-07-16",
+    "date_approx": false
+   },
+   "why": "Offer announced 16 Jul 2026 (EV £400.5M, equity £345.6M); completed Oct 2026."
+  },
+  {
+   "id": "d168",
+   "set": {
+    "date": "2026-03-13",
+    "event": "Sentinel Photonics|2026-03-13",
+    "date_approx": false
+   },
+   "why": "FNX Ventures announced its investment on 13 Mar 2026."
+  },
+  {
+   "id": "d203",
+   "set": {
+    "country": "United Kingdom",
+    "city": "Oxford",
+    "note": "Date is the CORDIS project start; no dated announcement found. Awarded to iLoF's Portuguese subsidiary."
+   },
+   "why": "iLoF is UK-headquartered (Oxford) with a Portuguese subsidiary; keeps both rows in one country."
+  }
+ ],
+ "milestones": [],
+ "milestone_fixes": [
+  {
+   "id": "m05",
+   "set": {
+    "date": "2025-10-15",
+    "date_approx": true
+   },
+   "why": "OPN: the Photonics21-led call was made in early October 2025; 15 Dec was the article date."
+  },
+  {
+   "id": "m07",
+   "set": {
+    "detail": "TNO and High Tech Campus Eindhoven begin building the €150M PIXEurope InP pilot line."
+   },
+   "why": "TNO release gives €150M, not €153M."
+  },
+  {
+   "id": "m08",
+   "set": {
+    "detail": "Commission proposal covers integrated photonics in its design-platform and pilot-line actions.",
+    "source_url": "https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20"
+   },
+   "why": "AENEAS piece did not say photonics was added to scope; the proposal's annex names integrated photonics."
+  }
+ ],
+ "remove": [
+  {
+   "id": "d095",
+   "entity": "Cambridge Photon Technology",
+   "date": "2025-11-06",
+   "amount": "£1.556M (pre-Series A; + £630k Innovate UK grant)",
+   "why": "Solar: drop-in upgrade film for silicon PV panels; tracker rules exclude solar/PV (owner decision 27 Nov 2026)."
+  },
+  {
+   "id": "d165",
+   "entity": "Vitroscope",
+   "date": "2026-11-03",
+   "amount": "$5M seed (+ $2M non-dilutive)",
+   "why": "Main product is a live-tissue perfusion chamber; optical imaging is done on other makers' microscopes (owner decision 27 Nov 2026)."
+  },
+  {
+   "id": "d169",
+   "entity": "Vitroscope",
+   "date": "2026-11-03",
+   "amount": "$2M non-dilutive (Research Council of Norway)",
+   "why": "Same company as d165 (owner decision 27 Nov 2026)."
+  }
+ ]
+}
