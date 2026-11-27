@@ -24,7 +24,7 @@ This is a record of photonics funding in Europe since January 2022. It covers pr
 
 **Amounts** are as announced. Amounts in other currencies are converted to euros at one reference rate from mid-November 2026 (1 EUR = 1.1014 USD = 0.84 GBP = 0.9266 CHF), not the rate on the deal date.
 
-**Coverage:** only announced deals are included, so small rounds that never made the news are missing, and deals with no published amount add nothing to the totals. 2022 and 2023 are less complete than later years.
+**Coverage:** publicly announced deals only, updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards.
 
 The full method is under "About this data" at the foot of the page.
 
