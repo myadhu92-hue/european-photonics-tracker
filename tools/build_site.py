@@ -88,6 +88,7 @@ def main():
         shutil.copy(os.path.join(PAGE, f), os.path.join(DOCS, f))
     shutil.copy(os.path.join(ROOT, "tools", "site", "runtime.js"), os.path.join(DOCS, "runtime.js"))
     shutil.copy(os.path.join(ROOT, "tools", "site", "d3.min.js"), os.path.join(DOCS, "d3.min.js"))
+    shutil.copy(os.path.join(ROOT, "tools", "site", "og-image.png"), os.path.join(DOCS, "og-image.png"))
 
     body = open(os.path.join(PAGE, "index.html")).read()
     body = body.replace('<meta name="dash-one-writer">', "")
@@ -110,7 +111,12 @@ def main():
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://myadhu92-hue.github.io/european-photonics-tracker/">
+<meta property="og:image" content="https://myadhu92-hue.github.io/european-photonics-tracker/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="European Photonics Investment Tracker">
+<meta name="twitter:card" content="summary_large_image">
 <style>{SITE_CSS}</style>
 <link rel="stylesheet" href="style.css">
 <script src="d3.min.js"></script>
