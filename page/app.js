@@ -1188,6 +1188,7 @@ const PI_COUNTRY_WORDS = {
   'Spain': ['spain', 'spanish'], 'Denmark': ['denmark', 'danish'], 'Belgium': ['belgium', 'belgian'], 'Italy': ['italy', 'italian'],
   'Austria': ['austria', 'austrian'], 'Sweden': ['sweden', 'swedish'], 'Norway': ['norway', 'norwegian'], 'Finland': ['finland', 'finnish'],
   'Lithuania': ['lithuania', 'lithuanian'], 'Poland': ['poland'], 'Ireland': ['ireland', 'irish'], 'Estonia': ['estonia', 'estonian'],
+  'Slovakia': ['slovakia', 'slovak'],
 };
 // first match wins, so the more specific words come first
 const PI_SEGMENT_WORDS = [

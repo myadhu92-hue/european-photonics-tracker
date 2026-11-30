@@ -49,7 +49,7 @@ KNOWN_COUNTRIES = {"Netherlands", "United Kingdom", "Germany", "France", "Switze
                    "Slovenia", "Slovakia", "Croatia", "Romania", "Bulgaria", "Iceland", "Malta", "Cyprus"}
 # The page's Ask box recognises these countries by name; a new country still shows everywhere else.
 ASK_COUNTRIES = {"EU (multi-country)", "Netherlands", "United Kingdom", "Germany", "France", "Switzerland", "Spain", "Denmark", "Belgium",
-                 "Italy", "Austria", "Sweden", "Norway", "Finland", "Lithuania", "Poland", "Ireland", "Estonia"}
+                 "Italy", "Austria", "Sweden", "Norway", "Finland", "Lithuania", "Poland", "Ireland", "Estonia", "Slovakia"}
 REQUIRED = ["date", "entity", "country", "flow", "capital", "deal_type", "stage", "segment", "amount_text",
             "summary", "source_name", "source_url"]
 
