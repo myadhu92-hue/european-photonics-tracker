@@ -1,6 +1,8 @@
 # European Photonics Investment Tracker
 
-This is a record of photonics funding in Europe since January 2022. It covers private rounds, public awards and programmes, partner pledges and mixed public–private rounds, plus acquisitions of European photonics companies, photonics venture-fund closes and the policy decisions that shape public money. Every row links to the announcement or news report it came from.
+This is a record of photonics funding in Europe since January 2022. It covers private rounds, public awards and programmes, partner pledges and mixed public–private rounds, plus acquisitions of European photonics companies, photonics venture-fund closes and the policy decisions that shape public money. Every row links to its source: an announcement, a news report or a public funding record.
+
+**Beta version.** The tracker is still being built and checked, so there might be gaps and occasional corrections. Every row links to its source; check the original before quoting or relying on a figure.
 
 - **Live page:** https://myadhu92-hue.github.io/european-photonics-tracker/
 - **Data:** [`data/photonics_europe_deals.json`](data/photonics_europe_deals.json), one row per event, also available as [CSV](docs/data/photonics_europe_deals.csv). The policy milestones are in [`data/photonics_policy_milestones.json`](data/photonics_policy_milestones.json), and the data date and reference exchange rates are in [`data/photonics_release.json`](data/photonics_release.json).
@@ -24,7 +26,7 @@ This is a record of photonics funding in Europe since January 2022. It covers pr
 
 **Amounts** are as announced. Amounts in other currencies are converted to euros at one reference rate from mid-November 2026 (1 EUR = 1.1014 USD = 0.84 GBP = 0.9266 CHF), not the rate on the deal date.
 
-**Coverage:** publicly announced deals only, updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards.
+**Coverage:** publicly announced deals, plus awards taken from public funding records and dated by project start: Innovate UK awards of £1M or more to UK photonics companies and photonics research centres, and Horizon Europe awards from CORDIS (awards of €1.2M or more to a single photonics company, and collaborative photonics projects with at least €5M of EU funding). Updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards.
 
 The full method is under "About this data" at the foot of the page.
 
