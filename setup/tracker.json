@@ -20,7 +20,7 @@
  "datasets": {
   "deals": {
    "title": "European photonics funding & M&A",
-   "description": "One row per funding round, public award, programme, venture-fund close or acquisition since January 2022, compiled from company, government and trade-press announcements; each row links to its source. amount_eur_m is the amount in euros, amount_native_m the amount in the currency it was announced in; counted marks whether a row adds to totals (a few are already counted inside a larger programme); backers lists the investors named in equity rounds.",
+   "description": "One row per funding round, public award, programme, venture-fund close or acquisition since January 2022, compiled from company, government and trade-press announcements and from public funding records (Innovate UK's funded-projects data and CORDIS); each row links to its source. amount_eur_m is the amount in euros, amount_native_m the amount in the currency it was announced in; counted marks whether a row adds to totals (a few are already counted inside a larger programme); backers lists the investors named in equity rounds.",
    "file": "data/photonics_europe_deals.json"
   },
   "milestones": {
