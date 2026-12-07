@@ -1,0 +1,110 @@
+{
+ "checked_to": "2026-12-07",
+ "add": [
+  {
+   "date": "2026-12-01",
+   "entity": "Quandela",
+   "country": "France",
+   "city": "Massy",
+   "flow": "Funding",
+   "capital": "Private",
+   "deal_type": "Equity round",
+   "stage": "Unspecified",
+   "segment": "Quantum photonics",
+   "amount": 130,
+   "currency": "EUR",
+   "amount_text": "€130M",
+   "investors": "ALC Capital, Firgun Ventures, Equans, Habert Dassault Finance, King William Street, 574 Invest, others, Bpifrance, EIC Fund, Crédit Mutuel Innovation, Omnes Capital",
+   "summary": "Funding to move Quandela's photonic quantum computers towards fault tolerance and scale its semiconductor production from thousands to millions of components a year, with a new cleanroom in Munich and a tripled processing line at Paris-Saclay.",
+   "source_name": "Quandela (press release)",
+   "source_url": "https://www.quandela.com/about-us/newsroom/quandela-raises-130m-fault-tolerant-quantum-computing/",
+   "note": "No lead investor or series named; Bpifrance and the EIC Fund are existing investors renewing their support in a mostly private round. The Quantum Insider reported it as $140M. The release is datelined Paris and says the company is headquartered in France; city carried over from its earlier rows."
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "PICadvanced → STMicroelectronics",
+   "country": "Portugal",
+   "city": "Aveiro",
+   "flow": "M&A",
+   "capital": "M&A",
+   "deal_type": "Acquisition",
+   "stage": "Acquisition",
+   "segment": "AI & datacom interconnects",
+   "amount": null,
+   "currency": null,
+   "amount_text": "Undisclosed",
+   "investors": "STMicroelectronics (Switzerland)",
+   "summary": "ST agrees to buy PICadvanced, a photonic and electronic chip design, optical packaging, validation and prototyping house, to strengthen its optical-engine offer for AI data centres.",
+   "source_name": "STMicroelectronics (press release, GlobeNewswire)",
+   "source_url": "https://globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html",
+   "note": "Agreement signed; completion subject to customary closing conditions and expected by end 2026. No price given."
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Theon International (70.1% stake) → Safran",
+   "country": "Cyprus",
+   "city": "Nicosia",
+   "flow": "M&A",
+   "capital": "M&A",
+   "deal_type": "Acquisition",
+   "stage": "Acquisition",
+   "segment": "Sensing & imaging",
+   "amount": 2590.873261,
+   "currency": "EUR",
+   "amount_text": "≈€2.59bn for 70.1% (€47.00 per share cum dividend; equity value €3.65bn)",
+   "investors": "Safran (France)",
+   "summary": "Safran agrees to buy the founder's 70.1% of Theon, a defence optronics group making night-vision, thermal-imaging and electro-optical systems, and then to bid for the rest.",
+   "source_name": "Safran (press release)",
+   "source_url": "https://www.safran-group.com/pressroom/safran-acquire-701-stake-theon-intention-acquire-full-ownership-2026-12-03",
+   "note": "Memorandum of understanding with Venetus Limited and CHRE Investments (controlled by founder Christian Hadjiminas); block sale agreement to be signed after employee consultation, then a mandatory tender offer for the remaining shares. Completion expected in H2 2027, subject to merger-control and FDI approvals. Base consideration excludes deferred consideration accruing from the 10th month. Main production in Koropi, Greece. Theon holds a 9.8% stake in Exosens (d089)."
+  },
+  {
+   "date": "2026-11-27",
+   "entity": "Lumibird (51.6% stake) → Thales",
+   "country": "France",
+   "city": "Lannion",
+   "flow": "M&A",
+   "capital": "M&A",
+   "deal_type": "Acquisition",
+   "stage": "Acquisition",
+   "segment": "Lasers & laser systems",
+   "amount": null,
+   "currency": null,
+   "amount_text": "Undisclosed total: €30.10 per share for a 51.6% stake (+ up to €2.56 per share in price supplements; EV of photonics division c.€440M)",
+   "investors": "Thales (France)",
+   "summary": "Thales enters exclusive talks to buy control of Lumibird, a maker of solid-state, fibre and diode lasers, components and systems for defence and space, LiDAR, sensing, industrial and scientific markets.",
+   "source_name": "Thales (press release)",
+   "source_url": "https://www.thalesgroup.com/en/news-centre/press-releases/thales-enters-exclusive-negotiations-acquire-controlling-stake-lumibird",
+   "note": "Exclusive negotiations to buy the 51.6% held by entities controlled by CEO Marc Le Flohic, after Lumibird sells its Medical division to IPG (d144); price supplements depend mainly on the Medical earn-out. Stake purchase expected by Q2 2027, then a mandatory simplified tender offer at the same price (completion H2 2027 at the latest). Thales says the deal is not material to its finances. City carried over from d144."
+  },
+  {
+   "date": "2026-11-26",
+   "entity": "SPCTR",
+   "country": "Netherlands",
+   "city": "Groningen",
+   "flow": "Funding",
+   "capital": "Mixed",
+   "deal_type": "Equity round",
+   "stage": "Unspecified",
+   "segment": "Sensing & imaging",
+   "amount": 2.8,
+   "currency": "EUR",
+   "amount_text": "€2.8M (follow-on funding)",
+   "investors": "VGZ Voorop in Zorg fund, Future Tech Ventures, NOM, business angels, European Just Transition Fund",
+   "summary": "Start-up building SPCTRone, a device that combines optical imaging with AI to show surgeons during breast-cancer surgery whether tumour cells remain at the margin; the money funds its first series of devices, a multicentre study and steps towards CE marking.",
+   "source_name": "University of Groningen (news)",
+   "source_url": "https://www.rug.nl/about-ug/latest-news/news/archief2026/nieuwsberichten/1126spctr?lang=en",
+   "note": "Founded 2025 by Wido Heeman and Rowan Timmermans; operates from Utrecht and Groningen. Sources describe the device only as 'optical imaging' with AI and don't name the optical method. Public funders (NOM, the EU Just Transition Fund) alongside private investors; split not published. No lead named. Also reported by IO+ (26 Nov) and Pulse 2.0 (30 Nov)."
+  }
+ ],
+ "fix": [
+  {
+   "id": "d118",
+   "set": {
+    "stage": "Unspecified"
+   },
+   "why": "The release (Optica, 31 Mar 2026) calls the €6M 'growth capital' led by Cottonwood Technology Fund and never says 'Series A'."
+  }
+ ],
+ "milestones": []
+}

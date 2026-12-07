@@ -30,6 +30,8 @@ Read this before each update. It records standing scope rulings and items alread
 
 ## Considered and left out
 
+- Weekly run to 7 Dec 2026, left out: Euclyd (Eindhoven, >€200M Series A closed Sep 2026; electronic AI inference chip, not photonics); EU fusion strategy and €77M Fusion PPP (2 Dec 2026; laser fusion); Invest-NL €500M scale-up scheme approved 30 Nov 2026 (not photonics-dedicated); imec investment in Great Sky (US superconducting-chip start-up); Cambridge Photon Technology (solar, already excluded). (7 Dec 2026)
+
 - Horizon Europe sweep (1 Dec 2026), left out: ERC Synergy grants dedicated to photonics (ATHENS €14.0M, Bright Chips €14.0M, PHOQUS €11.5M, MULTIPROBE €6.4M) under the ERC rule, though KIT's announced €14M ERC grant (d045) is in; headquarters in Israel (NEWPhotonics, LightSolver, Belkin Vision); laser fusion (CFE-NANO); quantum built on atoms rather than photons (optical atomic clocks CSOC and AQuRA, magnetometers OPMMEG and PoQus); terminated awards (FOx Biosystems, Simulated Reality); single research organisations under €5M (LIOM, ATLAS, ACU-SERS); and projects that use lasers to make something else (PULSELiON, CLASCO, SYNTECS, GlobalAM, BILASURF, GLASS, STAY2ME). Projects that build laser sources, beam shaping or laser machines are in. Already in the tracker, so only their notes changed: iLoF, PICadvanced, MicroAlign, Pixel Photonics, Pilot Photonics (PICO), Vexlum.
 - Horizon Europe collaborative photonics projects between €1.2M and €5M (170 projects, €560M in the CORDIS release used on 1 Dec 2026): held for the full grants layer.
 - Innovate UK awards of £1M+ (1 Dec 2026), not photonics companies or projects: Bryant Medical (digital surgical loupe, £1.15M loan), TriMedika (infrared thermometer, £1.43M loan), Thales UK (Stratellite space manufacturing facility with Strathclyde, £1.15M), GMV NSL (QWRTY fibre timing switch), Arqit (software), SmartIR (graphene thermal radiators), Kromek (radiation detectors), Occuity's Future Leaders Fellowship on myopia (£1.64M, no description; its SPD1 grant is in).
@@ -51,6 +53,10 @@ Read this before each update. It records standing scope rulings and items alread
 - TriLite Technologies: original Series A, October 2021, before the tracker's start (the 2024 extension is in).
 
 ## Couldn't confirm (look again if new sources appear)
+
+- EMPRESS-Q (grant 101304955), €7.5M EU-funded QKD industrialisation project coordinated by Falqon Systems (formerly Q*Bird) with Demcon, AIT, XBC-Digital and Merqury, Oct 2026–Sep 2029 (The Quantum Insider, 1 Dec 2026): CORDIS record not found, so the EU contribution (the Horizon rule needs ≥€5M) is unconfirmed. (7 Dec 2026)
+- Cailabs: "Une aide européenne de 8,5 millions d'euros pour Cailabs" (Le Journal des Entreprises, probably 2022) could not be opened; it may be the full 2022 EIC Accelerator award (d315 records only the €2.5M grant). (7 Dec 2026)
+- ams OSRAM CMOS image sensor business → indie: sale closed 1 Dec 2026 (€40M), but still no source says where the business is based. (7 Dec 2026)
 
 - EIC Accelerator March 2024 winners LuxQuanta (Barcelona), Ocean Visuals (Norway) and QubeDot (Braunschweig): optics.org gives no amounts; CORDIS figures not yet checked. (30 Nov 2026)
 - ams OSRAM CMOS image sensor business → indie Semiconductor, €40M (€35M cash + €5M seller's note), 11 May 2026: the release doesn't say where the business is based, so not confirmed as European. (30 Nov 2026)
