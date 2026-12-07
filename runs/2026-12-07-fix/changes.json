@@ -1,0 +1,4 @@
+{"checked_to": "2026-12-07",
+ "add": [],
+ "fix": [{"id": "d207", "set": {"city": "Aveiro"}, "why": "Owner asked for one location per company. STMicroelectronics' release (3 Dec 2026) says PICadvanced is 'Based in Aveiro, Portugal', matching the new acquisition row d361 (Ílhavo is a municipality in the Aveiro district)."}],
+ "milestones": []}
