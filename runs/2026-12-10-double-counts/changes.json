@@ -1,0 +1,93 @@
+{
+ "fix": [
+  {
+   "id": "d042",
+   "set": {
+    "amount": 326.2,
+    "amount_text": "€380M (€53.8M of it from the PhotonDelta National Growth Fund programme, already counted)",
+    "note": "€53.8M of the €380M comes from the PhotonDelta National Growth Fund programme (April 2022), which is already counted, so €326.2M is added here (PhotonDelta, 27 Nov 2024). CORDIS (grant 101213727) lists an EU contribution of €88.0M and a total cost of €176.1M for the PIXEurope project; the €380M programme figure also covers national co-funding, including the UK's."
+   },
+   "why": "PhotonDelta's €53.8M contribution to PIXEurope comes from the National Growth Fund programme already counted in d002 (PhotonDelta release, 27 Nov 2024)."
+  },
+  {
+   "id": "d117",
+   "set": {
+    "amount": 7.6,
+    "amount_text": "€10M (€6M equity + €2.4M EIC Accelerator grant + €1.6M Nordea loan)",
+    "note": "The €2.4M EIC Accelerator grant in this €10M is Vexlum's March 2024 award, listed in its own row, so €7.6M (equity and loan) is added here."
+   },
+   "why": "The €10M included the €2.4M EIC Accelerator grant already counted in d232 (Vexlum release)."
+  },
+  {
+   "id": "d090",
+   "set": {
+    "counted": false,
+    "note": "PhotonDelta funding, amount not published. PhotonDelta invests through its National Growth Fund programme (April 2022, already counted), so a PhotonDelta-only investment is not added again."
+   },
+   "why": "PhotonDelta-only investment; standing rule: money paid from the PhotonDelta programme is listed but not counted."
+  },
+  {
+   "id": "d007",
+   "set": {
+    "note": "PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d010",
+   "set": {
+    "note": "PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d028",
+   "set": {
+    "note": "PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d050",
+   "set": {
+    "note": "PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d208",
+   "set": {
+    "note": "PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d187",
+   "set": {
+    "note": "optics.org reports the consortium bought its stake from LioniX's Korean owner, which would make this a share purchase rather than new money; PhotonDelta and Bits&Chips describe it as an investment in growth. PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d209",
+   "set": {
+    "note": "Now trading as Delta Life Science. PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d220",
+   "set": {
+    "note": "Public investors (BOM, PhotonDelta) alongside private ones and a bank; split not published. No lead named. PhotonDelta invests through its National Growth Fund programme (April 2022, already counted); its share of this round is not published, so the round is counted in full."
+   },
+   "why": "Note on PhotonDelta co-investment (owner decision: keep counted, with a note)."
+  },
+  {
+   "id": "d018",
+   "set": {
+    "note": "The Dutch government's separate €60M for SMART Photonics comes from the PhotonDelta National Growth Fund programme, which is already counted, so it is not added again. PhotonDelta is also named among existing investors; whether it added money to this €100M is not stated."
+   },
+   "why": "Note on PhotonDelta as existing investor."
+  }
+ ]
+}
