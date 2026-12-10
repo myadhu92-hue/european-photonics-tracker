@@ -13,16 +13,68 @@ CHANGES.json is what this week's research found (format in SKILL.md):
   {"checked_to": "YYYY-MM-DD",
    "add": [ {row}, ... ],            # new funding events, acquisitions or fund closes
    "fix": [ {"id": "d042", "set": {field: value}, "why": "..."} ],
-   "milestones": [ {"date", "title", "scope", "detail", "source_url", "date_approx"?} ]}
+   "milestones": [ {"date", "title", "scope", "detail", "source_url", "date_approx"?} ],
+   "remove": [ {"id": "d045", "why": "..."} ]}       # rows taken out by the owner's decision
+Amounts: every row is stored in euros, pounds and dollars, converted at the ECB reference rate on its
+announcement date (tools/fx_rates.csv; refresh with tools/update_fx.py if a new deal is newer than the last rate).
 OUT_DIR gets the three data files (changed or not) and REPORT.md.
 Exit code 1 if any check fails (the report says which).
 """
 import json, os, re, sys
 from datetime import date
 
-# Reference rates, fixed for the whole tracker (mid-November 2026): 1 EUR = 1.1014 USD = 0.84 GBP = 0.9266 CHF.
-# Never change them in a weekly update: every amount on the page is converted at the same rate.
-FX = {"EUR": 1.0, "USD": round(1 / 1.1014, 4), "GBP": round(1 / 0.84, 4), "CHF": round(1 / 0.9266, 4)}
+# Exchange rates: the European Central Bank's daily euro reference rates, kept in tools/fx_rates.csv
+# (refresh with tools/update_fx.py). Every amount is converted at the rate on the day it was announced,
+# or the last ECB working day before it. Rows store their amount in euros, pounds and dollars.
+CURRENCIES = ("EUR", "USD", "GBP", "CHF")
+
+
+def load_rates():
+    import csv
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fx_rates.csv")
+    out = {}
+    for r in csv.DictReader(open(path)):
+        out[r["date"]] = {"EUR": 1.0, "USD": float(r["usd_per_eur"]), "GBP": float(r["gbp_per_eur"]), "CHF": float(r["chf_per_eur"])}
+    return out, sorted(out)
+
+
+RATES, RATE_DATES = load_rates()
+
+
+def rate_on(day):
+    """The ECB date used for a deal announced on `day`, and its rates per euro; None if `day` is after the latest rate."""
+    import bisect
+    if day > RATE_DATES[-1]:
+        return None
+    i = bisect.bisect_right(RATE_DATES, day) - 1
+    d = RATE_DATES[max(i, 0)]
+    return d, RATES[d]
+
+
+def price(r):
+    """Fill amount_eur_m, amount_gbp_m, amount_usd_m and fx_date from the amount as announced, at the announcement-date rate.
+    A euro figure given by the source (eur_as_announced) is kept; pounds and dollars come from the announced amount."""
+    native, cur = r.get("amount_native_m"), r.get("currency")
+    if native is None and r.get("amount_eur_m") is None:
+        r.update(amount_gbp_m=None, amount_usd_m=None, fx_date=None)
+        return None
+    hit = rate_on(r["date"])
+    if hit is None:
+        return f"{r['id']} {r['entity']}: no ECB rate yet for {r['date']} (rates run to {RATE_DATES[-1]}); run tools/update_fx.py"
+    d, per = hit
+    if native is not None and cur in per:
+        eur = native / per[cur]
+        if cur == "EUR":
+            r["amount_eur_m"] = round(native, 1) if r.get("amount_eur_m") is None else r["amount_eur_m"]
+        elif not r.get("eur_as_announced"):
+            r["amount_eur_m"] = round(eur, 1)
+        r["amount_gbp_m"] = round(native, 2) if cur == "GBP" else round(eur * per["GBP"], 1)
+        r["amount_usd_m"] = round(native, 2) if cur == "USD" else round(eur * per["USD"], 1)
+    else:  # a currency without an ECB series here: the source's euro figure is the base
+        r["amount_gbp_m"] = round(r["amount_eur_m"] * per["GBP"], 1)
+        r["amount_usd_m"] = round(r["amount_eur_m"] * per["USD"], 1)
+    r["fx_date"] = d
+    return None
 
 FLOWS = {"Funding", "M&A", "Fund"}
 CAPITAL = {"Funding": {"Private", "Public", "Mixed"}, "M&A": {"M&A"}, "Fund": {"Private", "Public", "Mixed"}}
@@ -132,12 +184,13 @@ def make_row(a, new_id):
     amt = a.get("amount")
     cur = a.get("currency")
     eur_override = a.get("amount_eur")
+    # euros: the source's own figure if it gave one, the amount itself if announced in euros; price() converts the rest
     if eur_override is not None:
         eur = float(eur_override)
-    elif amt is None:
-        eur = None
+    elif amt is not None and cur == "EUR":
+        eur = float(amt)
     else:
-        eur = float(amt) * FX[cur]
+        eur = None
     dt = date.fromisoformat(a["date"])
     deal_type = a["deal_type"]
     investors = a.get("investors") or ""
@@ -161,6 +214,10 @@ def make_row(a, new_id):
         "amount_original": a["amount_text"],
         "currency": cur if amt is not None else None,
         "amount_native_m": None if amt is None else round(float(amt), 2),
+        "eur_as_announced": eur_override is not None and cur not in (None, "EUR"),
+        "amount_gbp_m": None,
+        "amount_usd_m": None,
+        "fx_date": None,
         "counted": bool(a.get("counted", True)) and flow == "Funding",
         "note": a.get("note"),
         "investors": investors,
@@ -192,7 +249,7 @@ def check_row(r, problems, warnings, today):
         if d.year < 2022: problems.append(f"{tag}: date {r['date']} is before the tracker starts (2022)")
     except ValueError:
         problems.append(f"{tag}: date '{r['date']}' is not YYYY-MM-DD")
-    if r["currency"] is not None and r["currency"] not in FX: problems.append(f"{tag}: currency {r['currency']} has no reference rate; give amount_eur from the source")
+    if r["currency"] is not None and r["currency"] not in CURRENCIES and not r.get("eur_as_announced"): problems.append(f"{tag}: currency {r['currency']} has no ECB series here; give amount_eur from the source")
     if r["amount_eur_m"] is not None and not (0 < r["amount_eur_m"] < 5000): problems.append(f"{tag}: amount {r['amount_eur_m']}M looks wrong")
     if r["amount_eur_m"] is None and not re.search(r"undisclosed|not disclosed", r["amount_original"] or "", re.I):
         warnings.append(f"{tag}: no amount, but amount_text '{r['amount_original']}' does not say undisclosed")
@@ -219,7 +276,8 @@ def main():
         if not hit: problems.append(f"fix {f['id']}: no such row"); continue
         r = hit[0]
         for k, v in f["set"].items():
-            if k in ("id", "year", "quarter", "company", "backers", "amount_eur_m", "currency", "amount_native_m"):
+            if k in ("id", "year", "quarter", "company", "backers", "amount_eur_m", "currency", "amount_native_m",
+                     "eur_as_announced", "amount_gbp_m", "amount_usd_m", "fx_date"):
                 continue
             if k == "amount_text": k = "amount_original"
             if k in ("amount", "currency", "amount_eur"):
@@ -233,10 +291,19 @@ def main():
         # derived fields follow the corrected ones
         if any(k in f["set"] for k in ("amount", "currency", "amount_eur", "date", "investors", "entity")):
             raw = {**r, "amount": f["set"].get("amount", r.get("amount_native_m")), "currency": f["set"].get("currency", r.get("currency")),
-                   "amount_eur": f["set"].get("amount_eur"), "amount_text": r["amount_original"], "event": r["event"], "company": r["company"]}
+                   "amount_eur": f["set"].get("amount_eur", r["amount_eur_m"] if r.get("eur_as_announced") and "amount" not in f["set"] and "currency" not in f["set"] else None),
+                   "amount_text": r["amount_original"], "event": r["event"], "company": r["company"]}
             rebuilt = make_row(raw, r["id"])
-            for k in ("year", "quarter", "amount_eur_m", "currency", "amount_native_m", "backers"):
+            for k in ("year", "quarter", "amount_eur_m", "currency", "amount_native_m", "eur_as_announced", "backers"):
                 r[k] = rebuilt[k]
+
+    # rows removed by the owner's decision
+    removed = []
+    for x in ch.get("remove", []):
+        hit = [r for r in deals if r["id"] == x["id"]]
+        if not hit: problems.append(f"remove {x['id']}: no such row"); continue
+        removed.append((hit[0], x.get("why", "")))
+        deals.remove(hit[0])
 
     # new rows
     added = []
@@ -249,6 +316,11 @@ def main():
         r = make_row(a, f"d{n:03d}")
         added.append(r)
         deals.append(r)
+
+    # every row in all three currencies, at the rate on its announcement date
+    for r in deals:
+        p = price(r)
+        if p: problems.append(p)
 
     for r in added + [r for r in deals if r["id"] in {f[0] for f in fixes}]:
         check_row(r, problems, warnings, today)
@@ -278,6 +350,12 @@ def main():
                        "year": int(m["date"][:4]), "title": m["title"], "scope": m["scope"], "detail": m["detail"],
                        "source_url": m["source_url"]})
     miles += new_ms
+
+    # how amounts are converted (shown in the data release; the page reads each row's own amounts)
+    for k in ("usd_per_eur", "gbp_per_eur", "fx_label"):
+        release[0].pop(k, None)
+    release[0]["fx_basis"] = "European Central Bank reference rate on each deal's announcement date"
+    release[0]["fx_rates_to"] = RATE_DATES[-1]
 
     checked_to = ch.get("checked_to")
     old_asof = release[0]["as_of"]
@@ -317,6 +395,10 @@ def main():
     for f in fixes:
         lines.append(f"- {f[0]} {f[1]}: {f[2]} `{f[3]}` → `{f[4]}`. {f[5]}")
     if not fixes: lines.append("None.")
+    if removed:
+        lines.append(f"\n## Removed ({len(removed)})\n")
+        for r, why in removed:
+            lines.append(f"- {r['id']} {r['entity']} ({r['date']}, {r['amount_original']}). {why}")
     lines.append(f"\n## New policy milestones ({len(new_ms)})\n")
     for m in new_ms:
         lines.append(f"- {m['date']} {m['title']} ({m['scope']}): {m['detail']} [source]({m['source_url']})")

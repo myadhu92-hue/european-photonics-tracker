@@ -68,7 +68,7 @@ def main():
         shutil.copy(os.path.join(DATA, f), os.path.join(DOCS, "data", f))
     rows = json.load(open(os.path.join(DATA, FILES[0])))
     cols = ["id", "date", "date_approx", "entity", "company", "country", "city", "flow", "capital", "deal_type", "stage",
-            "segment", "category", "amount_eur_m", "amount_original", "currency", "amount_native_m", "counted",
+            "segment", "category", "amount_eur_m", "amount_gbp_m", "amount_usd_m", "fx_date", "amount_original", "currency", "amount_native_m", "eur_as_announced", "counted",
             "investors", "backers", "summary", "note", "source_name", "source_url"]
     with open(os.path.join(DOCS, "data", "photonics_europe_deals.csv"), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")

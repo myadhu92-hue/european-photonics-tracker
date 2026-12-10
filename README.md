@@ -5,7 +5,7 @@ This is a record of photonics funding in Europe since January 2022. It covers pr
 **Beta version.** The tracker is still being built and checked, so there might be gaps and occasional corrections. Every row links to its source; check the original before quoting or relying on a figure.
 
 - **Live page:** https://myadhu92-hue.github.io/european-photonics-tracker/
-- **Data:** [`data/photonics_europe_deals.json`](data/photonics_europe_deals.json), one row per event, also available as [CSV](docs/data/photonics_europe_deals.csv). The policy milestones are in [`data/photonics_policy_milestones.json`](data/photonics_policy_milestones.json), and the data date and reference exchange rates are in [`data/photonics_release.json`](data/photonics_release.json).
+- **Data:** [`data/photonics_europe_deals.json`](data/photonics_europe_deals.json), one row per event, also available as [CSV](docs/data/photonics_europe_deals.csv). The policy milestones are in [`data/photonics_policy_milestones.json`](data/photonics_policy_milestones.json), and the data date is in [`data/photonics_release.json`](data/photonics_release.json).
 - **Updated:** weekly. Each update is researched, checked against its sources and approved before it's published. The log of updates is in [`runs/`](runs/).
 
 ## What counts
@@ -24,9 +24,9 @@ This is a record of photonics funding in Europe since January 2022. It covers pr
 - companies headquartered outside Europe
 - deals reported only by data aggregators
 
-**Amounts** are as announced. Amounts in other currencies are converted to euros at one reference rate from mid-November 2026 (1 EUR = 1.1014 USD = 0.84 GBP = 0.9266 CHF), not the rate on the deal date.
+**Amounts** are as announced, and every row also carries its amount in euros, pounds and dollars (`amount_eur_m`, `amount_gbp_m`, `amount_usd_m`), converted at the European Central Bank's reference rate on the day the deal was announced (`fx_date` is the rate's date). Where the source gave its own euro figure, that is used for euros. Amounts are not adjusted for inflation. The daily rates are in [`tools/fx_rates.csv`](tools/fx_rates.csv).
 
-**Coverage:** publicly announced deals, plus awards taken from public funding records and dated by project start: Innovate UK awards of £1M or more to UK photonics companies and photonics research centres, and Horizon Europe awards from CORDIS (awards of €1.2M or more to a single photonics company, and collaborative photonics projects with at least €5M of EU funding). Updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards.
+**Coverage:** publicly announced deals, plus awards taken from public funding records and dated by project start: Innovate UK awards of £1M or more to UK photonics companies, and Horizon Europe awards from CORDIS (awards of €1.2M or more to a single photonics company, and collaborative photonics projects with at least €5M of EU funding). Updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards. Research grants to universities and research institutes are left out until public grant databases can be covered in full.
 
 The full method is under "About this data" at the foot of the page.
 

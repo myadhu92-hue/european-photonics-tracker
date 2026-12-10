@@ -5,28 +5,24 @@
 dash.calc('ccy', {
   inputs: ['release'],
   title: 'Display currency',
-  description: 'The currency the page shows amounts in, chosen with the switch at the top (euros unless a reader picks pounds or dollars), and its rate per euro from the reference rates in the data release.',
+  description: 'The currency the page shows amounts in, chosen with the switch at the top (euros unless a reader picks pounds or dollars), and the column of the data that holds each row\'s amount in it. Every row carries its amount in euros, pounds and dollars, converted at the European Central Bank\'s reference rate on the day it was announced.',
   fn: (release) => {
     const p = dash.params();
     const rel = (Array.isArray(release) && release[0]) || {};
-    const rates = { EUR: 1, GBP: Number(rel.gbp_per_eur), USD: Number(rel.usd_per_eur) };
-    const code = (p.ccy === 'GBP' || p.ccy === 'USD') && rates[p.ccy] > 0 ? p.ccy : 'EUR';
+    const code = p.ccy === 'GBP' || p.ccy === 'USD' ? p.ccy : 'EUR';
     return [{ code, symbol: { EUR: '€', GBP: '£', USD: '$' }[code], name: { EUR: 'euros', GBP: 'pounds', USD: 'dollars' }[code],
-      per_eur: rates[code], rate_date: typeof rel.fx_label === 'string' ? rel.fx_label : null }];
+      field: { EUR: 'amount_eur_m', GBP: 'amount_gbp_m', USD: 'amount_usd_m' }[code],
+      rates_to: typeof rel.fx_rates_to === 'string' ? rel.fx_rates_to : null }];
   },
 });
 
 dash.calc('priced', {
   inputs: ['deals', 'ccy'],
   title: 'Rows in the chosen currency',
-  description: 'Every row with its amount in the chosen currency (amount_m, millions). In euros, the euro figure. In pounds or dollars, the amount as announced where it was announced in that currency, otherwise the euro figure converted at the reference rate.',
+  description: 'Every row with its amount in the chosen currency (amount_m, millions): the amount as announced where it was announced in that currency, otherwise converted at the European Central Bank\'s reference rate on the day the deal was announced (fx_date is the rate\'s date).',
   fn: (deals, ccy) => {
-    const c = (Array.isArray(ccy) && ccy[0]) || { code: 'EUR', per_eur: 1 };
-    const conv = (r) => {
-      if (c.code === 'EUR' || typeof r.amount_eur_m !== 'number') return r.amount_eur_m;
-      if (r.currency === c.code && typeof r.amount_native_m === 'number') return r.amount_native_m;
-      return Math.round(r.amount_eur_m * c.per_eur * 10) / 10;
-    };
+    const c = (Array.isArray(ccy) && ccy[0]) || { code: 'EUR', field: 'amount_eur_m' };
+    const conv = (r) => (typeof r[c.field] === 'number' ? r[c.field] : null);
     return deals.map((r) => ({ ...r, amount_m: conv(r) }));
   },
 });
@@ -637,7 +633,7 @@ window.PI = (() => {
   const cur = () => {
     const c = dash.data('ccy');
     const row = c.status === 'ok' && Array.isArray(c.data) && c.data[0];
-    return row || { code: 'EUR', symbol: '€', name: 'euros', per_eur: 1 };
+    return row || { code: 'EUR', symbol: '€', name: 'euros', field: 'amount_eur_m' };
   };
   const money = (v, unit) => `${cur().symbol}${unit === 'bn' ? fmt2(v) : fmt1(v)}${unit === 'bn' ? 'bn' : 'M'}`;
   return { colors, dark: DARK, capColor, capLabel, cur, money, fmt1, fmt2, fmt0, day, month, dm, parse, dateText, safeUrl, notOk };
@@ -727,7 +723,7 @@ dash.onData(() => {
   const code = PI.cur().code;
   document.querySelectorAll('#ccy-note').forEach((n) => { n.hidden = code === 'EUR'; });
 });
-['ccy-rate', 'ccy-code', 'ccy-date', 'ccy-name'].forEach((name) => dash.draw(name, (el) => {
+['ccy-name'].forEach((name) => dash.draw(name, (el) => {
   const c = dash.data('ccy');
   const row = c.status === 'ok' && c.data && c.data[0];
   const v = row ? row[el.dataset.field] : null;
