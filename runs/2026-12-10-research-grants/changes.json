@@ -1,0 +1,43 @@
+{
+ "checked_to": "2026-12-07",
+ "add": [],
+ "fix": [],
+ "milestones": [],
+ "remove": [
+  {
+   "id": "d045",
+   "entity": "Karlsruhe Institute of Technology",
+   "date": "2024-11-05",
+   "amount": "€14M",
+   "why": "University and institute research grants are out until a full grants sweep is done; coverage was patchy (owner decision 10 Dec 2026)."
+  },
+  {
+   "id": "d092",
+   "entity": "University of Twente",
+   "date": "2025-10-16",
+   "amount": "€1M",
+   "why": "University and institute research grants are out until a full grants sweep is done; coverage was patchy (owner decision 10 Dec 2026)."
+  },
+  {
+   "id": "d102",
+   "entity": "Fraunhofer Centre for Applied Photonics",
+   "date": "2025-12-05",
+   "amount": "£8M",
+   "why": "University and institute research grants are out until a full grants sweep is done; coverage was patchy (owner decision 10 Dec 2026)."
+  },
+  {
+   "id": "d154",
+   "entity": "University of Manchester photonics & quantum programme",
+   "date": "2026-09-09",
+   "amount": "£12.6M",
+   "why": "University and institute research grants are out until a full grants sweep is done; coverage was patchy (owner decision 10 Dec 2026)."
+  },
+  {
+   "id": "d271",
+   "entity": "Fraunhofer Centre for Applied Photonics",
+   "date": "2025-08-01",
+   "amount": "£1,442,808",
+   "why": "University and institute research grants are out until a full grants sweep is done; coverage was patchy (owner decision 10 Dec 2026)."
+  }
+ ]
+}
