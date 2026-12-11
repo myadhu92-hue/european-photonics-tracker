@@ -26,6 +26,8 @@ This is a record of photonics funding in Europe since January 2022. It covers pr
 
 **Amounts** are as announced, and every row also carries its amount in euros, pounds and dollars (`amount_eur_m`, `amount_gbp_m`, `amount_usd_m`), converted at the European Central Bank's reference rate on the day the deal was announced (`fx_date` is the rate's date). Where the source gave its own euro figure, that is used for euros. Amounts are not adjusted for inflation. The daily rates are in [`tools/fx_rates.csv`](tools/fx_rates.csv).
 
+**Integrated photonics:** every row has `integrated` (true or false), set per company by whether its money funds photonic integrated circuits or their supply chain. The page's "Integrated photonics" switch uses it. The definition is under About this data on the page and in [`coverage/decisions.md`](coverage/decisions.md); the reviewed list of companies, with a reason for each, is [`coverage/integrated_photonics.csv`](coverage/integrated_photonics.csv).
+
 **Coverage:** publicly announced deals, plus awards taken from public funding records and dated by project start: Innovate UK awards of £1M or more to UK photonics companies, and Horizon Europe awards from CORDIS (awards of €1.2M or more to a single photonics company, and collaborative photonics projects with at least €5M of EU funding). Updated weekly. Deals with undisclosed amounts are listed but excluded from totals. Coverage is most complete from 2024 onwards. Research grants to universities and research institutes are left out until public grant databases can be covered in full.
 
 The full method is under "About this data" at the foot of the page.

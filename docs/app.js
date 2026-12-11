@@ -30,7 +30,7 @@ dash.calc('priced', {
 dash.calc('scope', {
   inputs: ['priced'],
   title: 'Rows in view',
-  description: 'Every row (funding, fund closes and acquisitions) that matches the year (or range of years), segment, country, category and investor filters and the search box. The capital and stage filters apply to funding rows only.',
+  description: 'Every row (funding, fund closes and acquisitions) that matches the integrated photonics switch, the year (or range of years), segment, country, category and investor filters and the search box. The capital and stage filters apply to funding rows only. With the switch on integrated photonics, only rows for companies and programmes tagged as integrated photonics (photonic integrated circuits and their supply chain; see About this data) are kept.',
   fn: (deals) => {
     const p = dash.params();
     const on = (v) => v != null && v !== '' && v !== 'all';
@@ -38,7 +38,8 @@ dash.calc('scope', {
     const q = typeof p.q === 'string' ? p.q.trim().toLowerCase() : '';
     const hit = (r) => !q || [r.entity, r.company, r.investors, r.summary, r.segment, r.country, r.city]
       .some((v) => typeof v === 'string' && v.toLowerCase().includes(q));
-    return deals.filter((r) => (!on(p.year) || String(r.year) === String(p.year))
+    return deals.filter((r) => (p.tech !== 'integrated' || r.integrated === true)
+      && (!on(p.year) || String(r.year) === String(p.year))
       && (!on(p.yfrom) || r.year >= Number(p.yfrom)) && (!on(p.yto) || r.year <= Number(p.yto))
       && (r.flow !== 'Funding' || !on(p.capital) || r.capital === p.capital)
       && (r.flow !== 'Funding' || !on(p.stage) || (r.deal_type === 'Equity round' && r.stage === p.stage))
@@ -99,6 +100,7 @@ function piMatch(r, a) {
   if (a.country && r.country !== a.country) return false;
   if (a.segment && r.segment !== a.segment) return false;
   if (a.company && r.company !== a.company) return false;
+  if (a.integrated && r.integrated !== true) return false;
   if (r.flow === 'Funding') {
     if (a.capital && r.capital !== a.capital) return false;
     if (a.category && r.category !== a.category) return false;
@@ -111,7 +113,7 @@ function piMatch(r, a) {
 dash.calc('answer', {
   inputs: ['priced', 'release'],
   title: 'Answer to the question asked',
-  description: 'The figures for the question typed into Ask the tracker. The question is read into years, country, segment, kind of capital, category, stage, company or investor (or acquisitions), and the matching funding events counted in totals, or acquisitions, are added up in the chosen currency. Totals of a billion or more are in billions, smaller ones in millions (unit). Ignores the page filters.',
+  description: 'The figures for the question typed into Ask the tracker. The question is read into years, country, segment, integrated photonics, kind of capital, category, stage, company or investor (or acquisitions), and the matching funding events counted in totals, or acquisitions, are added up in the chosen currency. Totals of a billion or more are in billions, smaller ones in millions (unit). Ignores the page filters.',
   fn: (priced, release) => {
     const p = dash.params();
     let a = null;
@@ -136,7 +138,7 @@ dash.calc('answer', {
     const lead = a.ma ? 'Acquisitions' : a.stage ? `${a.stage} rounds` : a.capital ? { Private: 'Private rounds', Public: 'Public funding', Mixed: 'Pledges and mixed rounds' }[a.capital] : 'All funding';
     const yrs = from === to ? `in ${from}` : a.from == null && a.to == null ? `since ${y0}` : a.to == null || to >= y1 ? `since ${from}` : a.from == null ? `up to ${to}` : `from ${from} to ${to}`;
     const the = (c) => (/^(Netherlands|United Kingdom|EU)/.test(c) ? `the ${c}` : c);
-    const understood = [`${lead} ${yrs}`, a.country ? `in ${the(a.country)}` : null, a.segment ? `in ${a.segment}` : null,
+    const understood = [`${lead} ${yrs}`, a.integrated ? 'integrated photonics only' : null, a.country ? `in ${the(a.country)}` : null, a.segment ? `in ${a.segment}` : null,
       a.category ? a.category.toLowerCase() : null, a.company ? `for ${a.company}` : null, a.investor ? `with ${a.investor} investing` : null,
       a.by ? `by ${{ capital: 'kind of capital', company: a.ma ? 'deal' : 'company' }[a.by] || a.by}` : null]
       .filter(Boolean).join(', ');
@@ -329,7 +331,7 @@ dash.calc('kpis', {
 dash.calc('by_year', {
   inputs: ['priced', 'release'],
   title: 'Funding by year',
-  description: 'Disclosed millions in the chosen currency per calendar year for funding counted in totals, split into private rounds, public funding, and pledges and mixed rounds, with the number of events. Applies every filter except year, so all years stay visible. Also notes the years covered less thoroughly, how far the latest year runs (the data date), and any multi-year public programme that makes up at least half of a year.',
+  description: 'Disclosed millions in the chosen currency per calendar year for funding counted in totals, split into private rounds, public funding, and pledges and mixed rounds, with the number of events. Applies the integrated photonics switch and every filter except year, so all years stay visible. Also notes the years covered less thoroughly, how far the latest year runs (the data date), and any multi-year public programme that makes up at least half of a year.',
   fn: (deals, release) => {
     const p = dash.params();
     const on = (v) => v != null && v !== '' && v !== 'all';
@@ -337,7 +339,8 @@ dash.calc('by_year', {
     const q = typeof p.q === 'string' ? p.q.trim().toLowerCase() : '';
     const r1 = (x) => Math.round(x * 10) / 10;
     const all = deals.filter((r) => r.flow === 'Funding' && r.counted);
-    const rows = all.filter((r) => (!on(p.capital) || r.capital === p.capital)
+    const rows = all.filter((r) => (p.tech !== 'integrated' || r.integrated === true)
+      && (!on(p.capital) || r.capital === p.capital)
       && (!on(p.stage) || (r.deal_type === 'Equity round' && r.stage === p.stage))
       && (!on(p.investor) || names(r.backers).includes(p.investor))
       && (!on(p.segment) || r.segment === p.segment)
@@ -548,14 +551,15 @@ dash.calc('by_investor', {
 dash.calc('seg_year', {
   inputs: ['priced'],
   title: 'Funding by segment and year',
-  description: 'Disclosed millions in the chosen currency and number of events for each technology segment in each year, for funding counted in totals. Applies every filter except segment and year, so the whole grid stays visible.',
+  description: 'Disclosed millions in the chosen currency and number of events for each technology segment in each year, for funding counted in totals. Applies the integrated photonics switch and every filter except segment and year, so the whole grid stays visible.',
   fn: (deals) => {
     const p = dash.params();
     const on = (v) => v != null && v !== '' && v !== 'all';
     const names = (v) => (Array.isArray(v) ? v : typeof v === 'string' && v ? v.split('; ') : []);
     const q = typeof p.q === 'string' ? p.q.trim().toLowerCase() : '';
     const all = deals.filter((r) => r.flow === 'Funding' && r.counted);
-    const rows = all.filter((r) => (!on(p.capital) || r.capital === p.capital)
+    const rows = all.filter((r) => (p.tech !== 'integrated' || r.integrated === true)
+      && (!on(p.capital) || r.capital === p.capital)
       && (!on(p.stage) || (r.deal_type === 'Equity round' && r.stage === p.stage))
       && (!on(p.investor) || names(r.backers).includes(p.investor))
       && (!on(p.country) || r.country === p.country)
@@ -585,7 +589,7 @@ dash.calc('funds', {
 dash.calc('ma_f', {
   inputs: ['scope'],
   title: 'Acquisitions in view',
-  description: 'Acquisitions of European photonics companies matching the year, segment, country and category filters and the search box (the capital, stage and investor filters do not apply).',
+  description: 'Acquisitions of European photonics companies matching the integrated photonics switch, the year, segment, country and category filters and the search box (the capital, stage and investor filters do not apply).',
   fn: (scope) => scope.filter((r) => r.flow === 'M&A').sort((a, b) => (a.date < b.date ? 1 : -1)),
 });
 
@@ -705,6 +709,26 @@ document.querySelectorAll('#f-reset').forEach((b) => b.addEventListener('click',
   dash.setParams({ ccy: ccy || 'EUR', ask: ask || '' });
 }));
 
+// ---------- integrated photonics switch ----------
+// Like the filters, it narrows every view below the findings (see the 'scope' calculation).
+document.querySelectorAll('.pi-tech-btn').forEach((b) => b.addEventListener('click', () => {
+  dash.setParams({ tech: b.dataset.tech });
+}));
+dash.onData(() => {
+  const on = dash.params().tech === 'integrated';
+  document.querySelectorAll('.pi-tech-btn').forEach((b) => {
+    const me = (b.dataset.tech === 'integrated') === on;
+    b.setAttribute('aria-pressed', me ? 'true' : 'false');
+    b.classList.toggle('is-on', me);
+  });
+});
+// "What counts as integrated?" opens About this data at its definition.
+document.querySelectorAll('.pi-tech-what').forEach((l) => l.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.querySelectorAll('#about').forEach((d) => { d.open = true; });
+  document.querySelectorAll('#about-integrated').forEach((li) => li.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+}));
+
 // ---------- currency switch ----------
 // Euros by default; pounds or dollars convert every figure on the page (see the 'ccy' and 'priced' calculations).
 document.querySelectorAll('.pi-ccy-btn').forEach((b) => b.addEventListener('click', () => {
@@ -756,6 +780,15 @@ dash.draw('active-filters', (el) => {
     b.setAttribute('aria-label', 'Clear the range of years');
     b.onclick = () => dash.setParams({ yfrom: 'all', yto: 'all' });
     range.push(b);
+  }
+  if (p.tech === 'integrated') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pi-chip';
+    b.textContent = 'Integrated photonics only  ×';
+    b.setAttribute('aria-label', 'Show all photonics again');
+    b.onclick = () => dash.setParams({ tech: 'all' });
+    range.unshift(b);
   }
   const chips = range.concat(Object.keys(names).filter((k) => PI_ON(p[k])).map((k) => {
     const b = document.createElement('button');
@@ -865,7 +898,7 @@ dash.draw('asof', (el) => {
 // Each finding's button opens the view it comes from, with only the filter it needs.
 document.querySelectorAll('.pi-go[data-go]').forEach((b) => b.addEventListener('click', () => {
   const cap = b.getAttribute('data-capital') || 'all';
-  dash.setParams({ capital: cap, year: 'all', yfrom: 'all', yto: 'all', segment: 'all', country: 'all', category: 'all', stage: 'all', investor: 'all', q: '' });
+  dash.setParams({ tech: 'all', capital: cap, year: 'all', yfrom: 'all', yto: 'all', segment: 'all', country: 'all', category: 'all', stage: 'all', investor: 'all', q: '' });
   const sort = b.getAttribute('data-sort');
   if (sort) window.piSortBy(sort, -1);
   window.piGoTo(b.getAttribute('data-go'));
@@ -1099,6 +1132,7 @@ dash.draw('drawer', (el) => {
     fact('Type', r.deal_type === 'Equity round' ? `Equity round · ${r.stage}` : `${r.deal_type} · ${r.stage}`);
     fact('Category', r.category);
   }
+  if (typeof r.integrated === 'boolean') fact('Integrated photonics', r.integrated ? 'Yes' : 'No');
   fact(r.flow === 'M&A' ? 'Acquirer' : 'Investors / funders', r.investors);
   const parts = [eyebrow, title, amt, ...(split ? [split] : []), mk('p', 'pi-drawer-sum', r.summary), facts];
   if (r.note) parts.push(mk('p', 'pi-note', r.note));
@@ -1238,6 +1272,8 @@ function piParse(text, deals) {
   // category
   if (/pilot lines?|infrastructure/.test(t)) { a.category = 'Infrastructure and pilot lines'; hit = true; }
   else if (/research (projects?|consorti\w+)/.test(t)) { a.category = 'Research projects'; hit = true; }
+  // integrated photonics (photonic integrated circuits and their supply chain)
+  if (/\bintegrated photonic|\bphotonic integrated circuits?\b|\bphotonic chips?\b|\bpics?\b/.test(t)) { a.integrated = true; hit = true; }
   // country
   for (const [c, words] of Object.entries(PI_COUNTRY_WORDS)) {
     if (new RegExp(`\\b(${words.join('|')})\\b`).test(t)) { a.country = c; hit = true; break; }
@@ -1358,7 +1394,7 @@ function piAskFilters(a) {
     yfrom: !one && a.from != null ? String(a.from) : 'all',
     yto: !one && a.to != null ? String(a.to) : 'all',
     capital: a.capital || 'all', segment: a.segment || 'all', country: a.country || 'all', category: a.category || 'all',
-    stage: a.stage || 'all', investor: a.investor || 'all', q: a.company || '',
+    stage: a.stage || 'all', investor: a.investor || 'all', q: a.company || '', tech: a.integrated ? 'integrated' : 'all',
   };
 }
 document.querySelectorAll('#ask-show').forEach((b) => b.addEventListener('click', () => {

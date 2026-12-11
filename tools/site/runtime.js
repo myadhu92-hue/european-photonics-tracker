@@ -78,7 +78,9 @@ window.dash = (() => {
     }));
     runAll();
     // redraw when a hidden part is shown, or the page width changes
-    new MutationObserver(soon).observe(document.getElementById('dash-root'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    // (only when a part's hidden state really changes: setting hidden to the value it already has must not redraw, or the page redraws without end)
+    new MutationObserver((ms) => { if (ms.some((m) => (m.oldValue !== null) !== m.target.hasAttribute('hidden'))) soon(); })
+      .observe(document.getElementById('dash-root'), { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; soon(); } });
   }

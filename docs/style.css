@@ -240,6 +240,12 @@
 .pi-kpi-total b { color: var(--color-fg); font-weight: 700; }
 .pi-status { display: flex; flex-direction: column; gap: 4px; margin-top: calc(-1 * var(--cds-gap-md)); }
 .pi-explore + .pi-filters { margin-top: calc(-1 * var(--cds-gap-md)); }
+/* Integrated photonics switch, above the filters */
+.pi-tech { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) 10px; }
+.pi-tech-label { font-size: var(--cds-font-size-caption); font-weight: 700; color: var(--color-fg-muted); }
+.pi-tech-what { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pi-tech-what:hover { color: var(--color-fg); }
+@media print { .pi-tech-what { display: none; } }
 
 /* Notes under the findings and chart annotations */
 .pi-finding-n { margin: 0; flex: 1; font-size: var(--cds-font-size-caption); line-height: 1.5; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; max-width: 40ch; }

@@ -209,6 +209,7 @@ def make_row(a, new_id):
         "deal_type": deal_type,
         "stage": a["stage"],
         "segment": a["segment"],
+        "integrated": a.get("integrated"),
         "category": a.get("category") or default_category(flow, deal_type),
         "amount_eur_m": None if eur is None else round(eur, 1),
         "amount_original": a["amount_text"],
@@ -253,6 +254,7 @@ def check_row(r, problems, warnings, today):
     if r["amount_eur_m"] is not None and not (0 < r["amount_eur_m"] < 5000): problems.append(f"{tag}: amount {r['amount_eur_m']}M looks wrong")
     if r["amount_eur_m"] is None and not re.search(r"undisclosed|not disclosed", r["amount_original"] or "", re.I):
         warnings.append(f"{tag}: no amount, but amount_text '{r['amount_original']}' does not say undisclosed")
+    if r.get("integrated") is not None and not isinstance(r["integrated"], bool): problems.append(f"{tag}: integrated must be true or false")
     if r["flow"] == "M&A" and "→" not in r["entity"]: warnings.append(f"{tag}: acquisitions are named 'Target → Buyer'")
 
 
@@ -312,8 +314,17 @@ def main():
         if miss: problems.append(f"new row {a.get('entity', '?')}: missing {', '.join(miss)}"); continue
         if a.get("amount") is not None and not a.get("currency") and a.get("amount_eur") is None:
             problems.append(f"new row {a['entity']}: amount without currency"); continue
+        if "integrated" in a and not isinstance(a["integrated"], bool):
+            problems.append(f"new row {a['entity']}: integrated must be true or false"); continue
         n += 1
         r = make_row(a, f"d{n:03d}")
+        if r["integrated"] is None:
+            # a company already in the data keeps its tag; a new one needs a decision
+            known = {o["integrated"] for o in deals if norm(o["company"]) == norm(r["company"]) and isinstance(o.get("integrated"), bool)}
+            if len(known) == 1:
+                r["integrated"] = known.pop()
+            else:
+                problems.append(f"new row {a['entity']}: new company, so say whether it is integrated photonics (\"integrated\": true or false, by the definition in coverage/decisions.md)")
         added.append(r)
         deals.append(r)
 
@@ -338,6 +349,14 @@ def main():
                 gap = abs((date.fromisoformat(o["date"]) - date.fromisoformat(r["date"])).days)
                 if gap <= 60 and o["event"] != r["event"]:
                     warnings.append(f"{r['id']} {r['entity']} ({r['date']}): {o['id']} {o['entity']} ({o['date']}, {o['amount_original']}) is {gap} days apart; same round reported twice?")
+
+    # integrated photonics is decided per company, so all of a company's rows should agree
+    tags = {}
+    for r in deals:
+        tags.setdefault(norm(r["company"]), {})[r["id"]] = r.get("integrated")
+    for k, v in tags.items():
+        if len(set(v.values())) > 1:
+            warnings.append(f"{', '.join(sorted(v))}: the same company is tagged both integrated and not; integrated photonics is decided per company")
 
     # milestones
     new_ms = []
@@ -372,6 +391,7 @@ def main():
         inv = [r for r in rows if r["flow"] == "Funding" and r["counted"]]
         s = lambda f: round(sum(r["amount_eur_m"] or 0 for r in inv if f(r)), 1)
         return {"events": len({r["event"] for r in inv}), "total_m": s(lambda r: True), "private_m": s(lambda r: r["capital"] == "Private"),
+                "integrated_m": s(lambda r: r.get("integrated") is True), "integrated_events": len({r["event"] for r in inv if r.get("integrated") is True}),
                 "public_m": s(lambda r: r["capital"] == "Public"), "mixed_m": s(lambda r: r["capital"] == "Mixed"),
                 "acquisitions": sum(1 for r in rows if r["flow"] == "M&A")}
     t0 = totals(list(before.values())); t1 = totals(deals)
@@ -385,10 +405,10 @@ def main():
     lines.append("Nothing is published yet.\n")
     lines.append(f"## New rows ({len(added)})\n")
     if added:
-        lines.append("| Date | Company / programme | Country | Capital | Type | As announced | In euros | Counted | Source |")
-        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines.append("| Date | Company / programme | Country | Capital | Type | As announced | In euros | Counted | Integrated photonics | Source |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|")
         for r in sorted(added, key=lambda r: r["date"]):
-            lines.append(f"| {r['date']}{' (≈)' if r['date_approx'] else ''} | {r['entity']} | {r['country']} | {r['capital']} | {r['deal_type']} · {r['stage']} | {r['amount_original']} | {eur(r['amount_eur_m'])} | {'yes' if r['counted'] else 'no'} | [{r['source_name']}]({r['source_url']}) |")
+            lines.append(f"| {r['date']}{' (≈)' if r['date_approx'] else ''} | {r['entity']} | {r['country']} | {r['capital']} | {r['deal_type']} · {r['stage']} | {r['amount_original']} | {eur(r['amount_eur_m'])} | {'yes' if r['counted'] else 'no'} | {'?' if r['integrated'] is None else 'yes' if r['integrated'] else 'no'} | [{r['source_name']}]({r['source_url']}) |")
     else:
         lines.append("None found.")
     lines.append(f"\n## Corrections ({len(fixes)})\n")
@@ -405,7 +425,7 @@ def main():
     if not new_ms: lines.append("None.")
     lines.append("\n## Effect on the headline figures (euros)\n")
     lines.append("| | Before | After |\n|---|---|---|")
-    for k, lab in [("events", "Funding events"), ("total_m", "Total, €M"), ("private_m", "Private, €M"), ("public_m", "Public, €M"), ("mixed_m", "Pledges & mixed, €M"), ("acquisitions", "Acquisitions")]:
+    for k, lab in [("events", "Funding events"), ("total_m", "Total, €M"), ("private_m", "Private, €M"), ("public_m", "Public, €M"), ("mixed_m", "Pledges & mixed, €M"), ("integrated_events", "Integrated photonics events"), ("integrated_m", "Integrated photonics, €M"), ("acquisitions", "Acquisitions")]:
         lines.append(f"| {lab} | {t0[k]:,} | {t1[k]:,} |")
     lines.append(f"\nData date: {old_asof} → {release[0]['as_of']}")
     if warnings:
