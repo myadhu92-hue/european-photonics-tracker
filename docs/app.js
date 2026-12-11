@@ -671,23 +671,31 @@ dash.draw('f-year', (sel) => {
   sel.value = PI_ON(dash.params().year) ? String(dash.params().year) : 'all';
   sel.onchange = () => dash.setParams({ year: sel.value, yfrom: 'all', yto: 'all' });
 });
+// With the integrated photonics switch on, a list offers only the values that integrated photonics rows have,
+// plus the one already chosen, so a filter in use never drops out of view.
+function piOptions(rows, field, current) {
+  const own = dash.params().tech === 'integrated' ? rows.filter((r) => r.integrated === true) : rows;
+  const vals = new Set(own.map((r) => r[field]));
+  if (PI_ON(current)) vals.add(current);
+  return [...vals].sort();
+}
 dash.draw('f-segment', (sel) => {
   const d = dash.data('deals');
-  const segs = d.status === 'ok' ? [...new Set(d.data.map((r) => r.segment))].sort() : [];
+  const segs = d.status === 'ok' ? piOptions(d.data, 'segment', dash.params().segment) : [];
   sel.replaceChildren(new Option('All segments', 'all'), ...segs.map((s) => new Option(s, s)));
   sel.value = PI_ON(dash.params().segment) ? dash.params().segment : 'all';
   sel.onchange = () => dash.setParams({ segment: sel.value });
 });
 dash.draw('f-country', (sel) => {
   const d = dash.data('deals');
-  const cs = d.status === 'ok' ? [...new Set(d.data.map((r) => r.country))].sort() : [];
+  const cs = d.status === 'ok' ? piOptions(d.data, 'country', dash.params().country) : [];
   sel.replaceChildren(new Option('All countries', 'all'), ...cs.map((s) => new Option(s, s)));
   sel.value = PI_ON(dash.params().country) ? dash.params().country : 'all';
   sel.onchange = () => dash.setParams({ country: sel.value });
 });
 dash.draw('f-category', (sel) => {
   const d = dash.data('deals');
-  const cs = d.status === 'ok' ? [...new Set(d.data.filter((r) => r.flow !== 'M&A').map((r) => r.category))].sort() : [];
+  const cs = d.status === 'ok' ? piOptions(d.data.filter((r) => r.flow !== 'M&A'), 'category', dash.params().category) : [];
   sel.replaceChildren(new Option('All categories', 'all'), ...cs.map((s) => new Option(s, s)));
   sel.value = PI_ON(dash.params().category) ? dash.params().category : 'all';
   sel.onchange = () => dash.setParams({ category: sel.value });
