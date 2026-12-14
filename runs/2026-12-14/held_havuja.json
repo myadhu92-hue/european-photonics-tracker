@@ -1,0 +1,24 @@
+{
+ "held_for_fx_rate": [
+  {
+   "date": "2026-12-10",
+   "entity": "Havuja Solutions",
+   "country": "Finland",
+   "city": "Tampere",
+   "flow": "Funding",
+   "capital": "Private",
+   "deal_type": "Equity round",
+   "stage": "Seed",
+   "segment": "Foundries & manufacturing",
+   "integrated": false,
+   "amount": 3,
+   "currency": "EUR",
+   "amount_text": "€3M",
+   "investors": "Maki.vc (lead), Cloudberry VC (lead)",
+   "summary": "First funding round for a maker of production test and calibration systems for photonic components (the Runko platform), to scale the platform and expand sales in the United States.",
+   "source_name": "The Quantum Insider (Havuja press release)",
+   "source_url": "https://thequantuminsider.com/2026/12/10/finnish-photonics-testing-startup-havuja-raises-e3-million-in-seed-funding/",
+   "note": "Co-led by Maki.vc and Cloudberry VC. Tech Funding News reported the same round the same day."
+  }
+ ]
+}
