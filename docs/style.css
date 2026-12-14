@@ -148,7 +148,26 @@
 .pi-spectrum .pi-spec-base { stroke: var(--pi-bench-line); }
 .pi-spectrum .pi-spec-yr { stroke: var(--pi-bench-line); stroke-dasharray: 1 3; }
 .pi-spectrum .pi-spec-lbl { fill: var(--pi-on-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-.pi-spectrum .pi-spec-hit { fill: transparent; }
+/* the month the pointer or keyboard is on, and the slider laid over the picture */
+.pi-spectrum .pi-spec-band { fill: color-mix(in srgb, var(--pi-on) 9%, transparent); }
+.pi-spec-scrub { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; border-radius: 4px; outline: none; touch-action: manipulation; }
+.pi-spec-scrub:focus-visible { outline: 2px solid #6C86F5; outline-offset: 3px; }
+/* the list pinned to a group of events on the spectrum */
+.pi-spec-pick { position: absolute; z-index: 6; width: 19rem; max-width: calc(100% - 8px); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) 0; font-size: var(--cds-font-size-caption); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.pi-spec-pick .pi-pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 var(--cds-pad-md) 4px; }
+.pi-spec-pick .pi-pick-head b { font-weight: var(--cds-font-weight-medium); }
+.pi-spec-pick .pi-pick-x { border: 0; background: none; color: var(--cds-text-secondary); font: inherit; font-size: 1.1rem; line-height: 1; min-width: 28px; min-height: 28px; margin: -6px -8px -6px 0; cursor: pointer; }
+.pi-spec-pick ul { list-style: none; margin: 0; padding: 0; max-height: 17rem; overflow-y: auto; }
+.pi-spec-pick li span small { display: block; font-size: calc(var(--cds-font-size-caption) - 1px); opacity: 0.8; }
+.pi-spec-pick li button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px; border: 0; background: none; font: inherit; color: var(--cds-text-secondary); text-align: left; padding: 5px var(--cds-pad-md); cursor: pointer; }
+.pi-spec-pick li button b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.pi-spec-pick li button:hover, .pi-spec-pick li button:focus-visible { background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--color-fg); outline: none; }
+.pi-spec-pick .pi-pick-nav { display: flex; justify-content: space-between; padding: 6px var(--cds-pad-md) 0; margin-top: 4px; border-top: 1px solid var(--cds-border); }
+.pi-spec-pick .pi-pick-nav button { border: 0; background: none; font: inherit; color: var(--color-fg); min-height: 28px; padding: 4px 0; cursor: pointer; }
+.pi-spec-pick .pi-pick-nav button:disabled { color: var(--cds-text-secondary); opacity: 0.5; cursor: default; }
+.pi-spec-pick button:focus-visible { outline: 2px solid #6C86F5; outline-offset: 1px; }
+@media (pointer: coarse) { .pi-spec-pick li button, .pi-spec-pick .pi-pick-nav button, .pi-spec-pick .pi-pick-x { min-height: 44px; } .pi-spec-pick .pi-pick-x, .pi-spec-pick .pi-pick-nav button { min-width: 44px; } }
+@media print { .pi-spec-pick { display: none; } }
 .pi-spectrum .pi-msg { color: var(--pi-on-muted); }
 .pi-spec-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: var(--cds-font-size-caption); color: var(--pi-on); }
 .pi-spec-key > span { display: inline-flex; align-items: center; gap: 7px; }

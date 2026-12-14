@@ -469,26 +469,162 @@
       played.add('spectrum');
       lines.attr('y2', (s) => s.y0).transition().delay((s) => 240 + (s.cx / W) * 900).duration(520).ease(d3.easeCubicOut).attr('y2', (s) => s.y1);
     }
-    // pointer: nearest event, its line lit and the rest dimmed
+    // Pointer, touch, keyboard and screen readers: the chart snaps to calendar months, so a reader aims at a month
+    // (17-25px wide on a laptop or desktop) rather than at a 2px line. Hovering a month lights its lines and lists its
+    // events, largest first; a click or tap, or Enter, opens the month's full list, with Earlier / Later to step along.
+    // The keyboard and screen-reader control is an HTML slider laid over the picture (the picture itself stays an image).
     const tip = tooltip(el);
-    const xs = rows.map((r) => x(PI.parse(r.date)));
-    const nearest = (px) => { let best = -1; let bd = Infinity; xs.forEach((v, i) => { const dd = Math.abs(v - px); if (dd < bd) { bd = dd; best = i; } }); return bd <= 12 ? best : -1; };
-    const light = (i) => lines.style('opacity', (s) => (i < 0 ? (s.stub ? 0.55 : 1) : s.i === i ? 1 : 0.22));
-    const hit = svg.append('rect').attr('class', 'pi-spec-hit').attr('x', 0).attr('y', 0).attr('width', W).attr('height', H);
-    hit.on('pointermove', (event) => {
-      const [px] = d3.pointer(event, svg.node());
-      const i = nearest(px);
-      light(i);
-      if (i < 0) { tip.hide(); hit.style('cursor', 'default'); return; }
-      const r = rows[i];
-      hit.style('cursor', 'pointer');
-      tip.show(event, r.entity, [['Date', PI.dateText(r)], ['Amount', r.total_m == null ? 'Not disclosed' : eur(r.total_m)],
-        ...KEYS.filter((k) => r[k.key] && r.total_m && r[k.key] !== r.total_m).map((k) => [k.label, eur(r[k.key])]), ['', 'Click for details']]);
-    }).on('pointerleave', () => { light(-1); tip.hide(); })
-      .on('click', (event) => {
-        const [px] = d3.pointer(event, svg.node());
-        const i = nearest(px);
-        if (i >= 0 && window.piOpenEvent) window.piOpenEvent(rows[i].id);
+    const monthKey = (t) => t.toISOString().slice(0, 7);
+    const mFirst = d3.utcMonth.floor(t0);
+    const months = d3.utcMonth.range(mFirst, d3.utcMonth.offset(d3.utcMonth.floor(t1), 1)).map((t) => ({
+      t, key: monthKey(t), x0: Math.max(0, x(t)), x1: Math.min(W, x(d3.utcMonth.offset(t, 1))), ids: [],
+    }));
+    const byKey = new Map(months.map((m) => [m.key, m]));
+    rows.forEach((r, i) => { const m = byKey.get(r.date.slice(0, 7)); if (m) m.ids.push(i); });
+    months.forEach((m) => {
+      m.sorted = m.ids.slice().sort((a, b) => (rows[b].total_m ?? -1) - (rows[a].total_m ?? -1) || (rows[a].date < rows[b].date ? -1 : 1));
+      m.top = m.ids.length ? d3.min(m.ids, (i) => (rows[i].total_m == null ? base - 9 : base - y(rows[i].total_m))) : base - 20;
+    });
+    const active = months.filter((m) => m.ids.length);
+    const amt = (r) => (r.total_m == null ? 'Not disclosed' : eur(r.total_m));
+    const short = (t) => (t.length > 30 ? `${t.slice(0, 28).trimEnd()}…` : t);
+    const label = (m) => PI.month(m.t);
+    const count = (n) => `${n} funding event${n === 1 ? '' : 's'}`;
+    const monthAt = (px) => {
+      if (px < months[0].x0 - 12 || px > months[months.length - 1].x1 + 12) return null;
+      return months.find((m) => px < m.x1) || months[months.length - 1];
+    };
+    const band = svg.insert('rect', 'g').attr('class', 'pi-spec-band').attr('y', mt).attr('height', base - mt).style('display', 'none');
+    const light = (m) => {
+      if (!m) { band.style('display', 'none'); lines.style('opacity', (s) => (s.stub ? 0.55 : 1)); return; }
+      band.style('display', null).attr('x', m.x0).attr('width', Math.max(1, m.x1 - m.x0));
+      const on = new Set(m.ids);
+      lines.style('opacity', (s) => (on.has(s.i) ? 1 : 0.22));
+    };
+    // where a month sits on screen, for the tooltip when there is no pointer (keyboard)
+    const at = (m) => {
+      const b = svg.node().getBoundingClientRect(); const k = b.width / W;
+      return { clientX: b.left + ((m.x0 + m.x1) / 2) * k, clientY: b.top + m.top * k };
+    };
+    const showTip = (event, m) => {
+      if (!m.ids.length) { tip.show(event, label(m), [['', 'No funding events announced']]); return; }
+      const list = m.sorted.slice(0, 5).map((i) => [short(rows[i].entity), amt(rows[i])]);
+      const more = m.ids.length - list.length;
+      tip.show(event, `${label(m)} · ${count(m.ids.length)}`, [...list, ...(more ? [['', `+${more} more`]] : []), ['', 'Click to open the list']]);
+    };
+    // the slider: one tab stop; arrows step month by month, Page Up / Page Down by a year, Enter opens the list
+    const scrub = document.createElement('div');
+    scrub.className = 'pi-spec-scrub';
+    scrub.style.height = `${H}px`;
+    scrub.tabIndex = 0;
+    scrub.setAttribute('role', 'slider');
+    scrub.setAttribute('aria-label', 'Funding events by month. Use the arrow keys to move between months and Enter to list a month’s events.');
+    scrub.setAttribute('aria-valuemin', '1');
+    scrub.setAttribute('aria-valuemax', String(active.length));
+    el.appendChild(scrub);
+    let cur = null;
+    const setCur = (m) => {
+      cur = m;
+      if (!m || !m.ids.length) return;
+      const top = rows[m.sorted[0]];
+      scrub.setAttribute('aria-valuenow', String(active.indexOf(m) + 1));
+      scrub.setAttribute('aria-valuetext', `${label(m)}: ${count(m.ids.length)}${top.total_m != null ? `, largest ${top.entity}, ${amt(top)}` : ''}`);
+    };
+    // the month's list, pinned under the chart's baseline so the lit lines stay in view
+    let pick = null;
+    const close = () => { if (pick) { pick.remove(); pick = null; } light(null); };
+    el._piSpecClose = close;
+    // focus: 'first' (the first event), 'prev' or 'next' (the Earlier / Later button), or null (leave focus alone)
+    const pin = (m, focus) => {
+      if (pick) pick.remove();
+      tip.hide();
+      setCur(m);
+      light(m);
+      const k = active.indexOf(m);
+      pick = document.createElement('div');
+      pick.className = 'pi-spec-pick';
+      pick.setAttribute('role', 'dialog');
+      pick.setAttribute('aria-label', `${label(m)}: ${count(m.ids.length)}`);
+      const head = document.createElement('div'); head.className = 'pi-pick-head';
+      const h = document.createElement('b'); h.textContent = `${label(m)} · ${count(m.ids.length)}`;
+      const x0 = document.createElement('button'); x0.type = 'button'; x0.className = 'pi-pick-x'; x0.textContent = '×'; x0.setAttribute('aria-label', 'Close the list');
+      x0.onclick = () => { close(); scrub.focus(); };
+      head.append(h, x0);
+      const ul = document.createElement('ul');
+      m.sorted.forEach((i) => {
+        const r = rows[i];
+        const li = document.createElement('li');
+        const b = document.createElement('button'); b.type = 'button';
+        const n = document.createElement('span'); n.textContent = r.entity;
+        const dd = document.createElement('small'); dd.textContent = PI.dateText(r); n.append(dd);
+        const v = document.createElement('b'); v.textContent = amt(r);
+        b.append(n, v);
+        b.onclick = () => { close(); if (window.piOpenEvent) window.piOpenEvent(r.id); };
+        li.append(b); ul.append(li);
       });
+      const nav = document.createElement('div'); nav.className = 'pi-pick-nav';
+      const prev = document.createElement('button'); prev.type = 'button'; prev.textContent = '‹ Earlier'; prev.disabled = k <= 0;
+      const next = document.createElement('button'); next.type = 'button'; next.textContent = 'Later ›'; next.disabled = k >= active.length - 1;
+      if (k > 0) prev.setAttribute('aria-label', `Earlier: ${label(active[k - 1])}`);
+      if (k < active.length - 1) next.setAttribute('aria-label', `Later: ${label(active[k + 1])}`);
+      prev.onclick = () => pin(active[k - 1], 'prev');
+      next.onclick = () => pin(active[k + 1], 'next');
+      nav.append(prev, next);
+      pick.append(head, ul, nav);
+      pick.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); close(); scrub.focus(); }
+        else if (e.key === 'ArrowLeft' && k > 0) { e.preventDefault(); pin(active[k - 1], 'first'); }
+        else if (e.key === 'ArrowRight' && k < active.length - 1) { e.preventDefault(); pin(active[k + 1], 'first'); }
+      });
+      el.appendChild(pick);
+      const box = el.getBoundingClientRect();
+      const sb = svg.node().getBoundingClientRect(); const sk = sb.width / W;
+      const pw = pick.offsetWidth;
+      const gx = sb.left - box.left + ((m.x0 + m.x1) / 2) * sk;
+      pick.style.left = `${Math.min(Math.max(0, gx - pw / 2), Math.max(0, box.width - pw))}px`;
+      pick.style.top = `${sb.top - box.top + (base + 8) * sk}px`;
+      const f = focus === 'first' ? pick.querySelector('li button') : focus === 'prev' ? (prev.disabled ? next : prev) : focus === 'next' ? (next.disabled ? prev : next) : null;
+      if (f) f.focus({ preventScroll: true });
+    };
+    scrub.addEventListener('pointermove', (event) => {
+      if (pick || event.pointerType === 'touch') return;
+      const m = monthAt(d3.pointer(event, svg.node())[0]);
+      light(m);
+      scrub.style.cursor = m && m.ids.length ? 'pointer' : 'default';
+      if (!m) { tip.hide(); return; }
+      setCur(m);
+      showTip(event, m);
+    });
+    scrub.addEventListener('pointerleave', () => { if (!pick) { light(null); tip.hide(); } });
+    scrub.addEventListener('click', (event) => {
+      const m = monthAt(d3.pointer(event, svg.node())[0]);
+      if (!m || !m.ids.length) { close(); return; }
+      pin(m, null);
+    });
+    scrub.addEventListener('focus', () => {
+      if (scrub.matches(':focus-visible') || !cur) { const m = cur && cur.ids.length ? cur : active[active.length - 1]; setCur(m); light(m); showTip(at(m), m); }
+    });
+    scrub.addEventListener('blur', () => { if (!pick) { light(null); tip.hide(); } });
+    scrub.addEventListener('keydown', (event) => {
+      const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -12, PageUp: 12, Home: -Infinity, End: Infinity }[event.key];
+      if (step != null) {
+        event.preventDefault();
+        if (pick) close();
+        let k = cur && cur.ids.length ? active.indexOf(cur) : active.length - 1;
+        if (Math.abs(step) === 12) {
+          // a year on: the active month nearest the same month a year earlier or later
+          const target = +d3.utcMonth.offset(active[k].t, step);
+          k = d3.minIndex(active, (m) => Math.abs(+m.t - target));
+        } else k = Math.max(0, Math.min(active.length - 1, k + step));
+        const m = active[k]; setCur(m); light(m); showTip(at(m), m);
+      } else if ((event.key === 'Enter' || event.key === ' ') && cur && cur.ids.length) {
+        event.preventDefault(); pin(cur, 'first');
+      } else if (event.key === 'Escape') { close(); tip.hide(); }
+    });
+    // a click or tap anywhere outside the chart closes the list (one listener per chart, kept across redraws)
+    if (!el._piSpecOutside) {
+      el._piSpecOutside = true;
+      document.addEventListener('pointerdown', (e) => { if (el._piSpecClose && !el.contains(e.target)) el._piSpecClose(); });
+    }
   });
 })();
