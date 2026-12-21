@@ -245,3 +245,6 @@ CanSense,no,Raman spectroscopy blood test (no photonic chip),
 Vanguard Automation,yes,PIC packaging equipment: photonic wire bonding and facet-attached micro-optics,
 Agate Sensors,no,Chip-scale spectral sensors; no on-chip waveguides stated,
 Exail Technologies,no,Navigation and photonics group (formerly iXblue); tagged like iXblue,
+Havuja Solutions,no,Production test systems for photonic and optical components; not PIC-specific,yes
+MemStera,yes,Magnetic memory read and written by light through silicon nitride waveguides,yes
+OPTIC Copenhagen (photonic quantum test centre),no,"Test centre for photonic quantum components in general, not only integrated ones",yes
