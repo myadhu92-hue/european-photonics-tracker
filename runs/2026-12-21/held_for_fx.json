@@ -1,0 +1,95 @@
+{
+ "held_for_fx_rate": [
+  {
+   "date": "2026-12-10",
+   "entity": "Havuja Solutions",
+   "country": "Finland",
+   "city": "Tampere",
+   "flow": "Funding",
+   "capital": "Private",
+   "deal_type": "Equity round",
+   "stage": "Seed",
+   "segment": "Foundries & manufacturing",
+   "integrated": false,
+   "amount": 3,
+   "currency": "EUR",
+   "amount_text": "€3M",
+   "investors": "Maki.vc (lead), Cloudberry VC (lead)",
+   "summary": "First funding round for a maker of production test and calibration systems for photonic components (the Runko platform), to scale the platform and expand sales in the United States.",
+   "source_name": "The Quantum Insider (Havuja press release)",
+   "source_url": "https://thequantuminsider.com/2026/12/10/finnish-photonics-testing-startup-havuja-raises-e3-million-in-seed-funding/",
+   "note": "Led by Maki.vc and Cloudberry VC (both named as leads). Tech Funding News reported the same round the same day."
+  },
+  {
+   "date": "2026-12-16",
+   "entity": "QphoX",
+   "country": "Netherlands",
+   "city": "Delft",
+   "flow": "Funding",
+   "capital": "Private",
+   "deal_type": "Equity round",
+   "stage": "Series A",
+   "segment": "Quantum photonics",
+   "amount": 25,
+   "currency": "EUR",
+   "amount_text": "€25M (Series A)",
+   "investors": "Wind Capital (lead), Santander Climate Fund (lead), imec.xpand, Waves Capital, Ground State Ventures, EIC Fund, Quantonation, High-Tech Gründerfonds, Speedinvest, Paeonia Capital, QAI Ventures",
+   "summary": "Series A for QphoX's quantum transducers and optical control links that connect quantum computers over optical fibre, to expand R&D, production capacity and industry partnerships.",
+   "source_name": "High-Tech Gründerfonds (QphoX press release)",
+   "source_url": "https://www.htgf.de/en/qphox-announces-e25-million-series-a",
+   "note": "The EIC Fund is named among the round's participants and as an existing investor; its share is not published. The €10M EIC STEP Scale-Up equity (d097, Nov 2025) is not mentioned. Delft per Bits&Chips (16 Dec 2026); tech.eu and The Quantum Insider reported it the same day."
+  },
+  {
+   "date": "2026-12-16",
+   "entity": "MemStera",
+   "country": "Netherlands",
+   "city": "",
+   "flow": "Funding",
+   "capital": "Private",
+   "deal_type": "Equity round",
+   "stage": "Pre-seed",
+   "segment": "Optical computing",
+   "integrated": true,
+   "amount": 2.5,
+   "currency": "EUR",
+   "amount_text": "€2.5M (pre-seed)",
+   "investors": "Positron Ventures (lead), PhotonVentures, Oost NL (Innovation and Energy Fund Gelderland), PhotonDelta",
+   "summary": "Pre-seed round for photonic memory that stores bits magnetically and reads and writes them with light, to take the technology from the lab to a pilot planned for late 2027.",
+   "source_name": "The Quantum Insider (MemStera press release)",
+   "source_url": "https://thequantuminsider.com/2026/12/16/memstera-raises-e2-5-million-to-build-photonic-memory-technology/",
+   "note": "PhotonDelta co-invested with others; its share is not published, so the round is counted in full. No city stated (Eindhoven University of Technology research). Akhetonics has ordered a pilot."
+  },
+  {
+   "date": "2026-12-16",
+   "entity": "OPTIC Copenhagen (photonic quantum test centre)",
+   "country": "Denmark",
+   "city": "Copenhagen",
+   "flow": "Funding",
+   "capital": "Public",
+   "deal_type": "Grant / state aid",
+   "stage": "Grant",
+   "segment": "Quantum photonics",
+   "category": "Infrastructure and pilot lines",
+   "integrated": false,
+   "amount": 38.9,
+   "currency": "DKK",
+   "amount_eur": 5.2,
+   "amount_text": "DKK 38.9M (€5.2M) from Innovation Fund Denmark; total budget DKK 79.75M (€10.7M)",
+   "investors": "Innovation Fund Denmark",
+   "summary": "Innovation Fund Denmark funding for an open test and integration centre for photonic quantum components and systems, led by Sparrow Quantum with Single Quantum, SiPhotonIC and Symbion; construction from 2027, opening 2029.",
+   "source_name": "The Quantum Insider (press release)",
+   "source_url": "https://thequantuminsider.com/2026/12/16/denmark-photonic-quantum-test-centre-copenhagen/",
+   "note": "Only the Innovation Fund Denmark grant is counted; the rest of the DKK 79.75M budget comes from the partners, split not published. Euro figures as given by the source."
+  }
+ ],
+ "fix_with_qphox": [
+  {
+   "id": "d097",
+   "set": {
+    "counted": false,
+    "note": "EIC STEP Scale-Up selection of Nov 2025, subject to due diligence; not in the EIC's list of first STEP disbursements (24 Nov 2025). The EIC Fund took part in QphoX's €25M Series A of 16 Dec 2026, which is counted in full, so this row is not counted (owner, 21 Dec 2026)."
+   },
+   "why": "EIC equity counted once: the STEP money most likely went in through the Dec 2026 Series A."
+  }
+ ]
+}
